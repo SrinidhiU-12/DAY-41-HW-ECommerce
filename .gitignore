@@ -1,0 +1,17 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio generated files
+*.vsidx
+*.sln.docstates
+
+# Sensitive configuration
+appsettings.Development.json

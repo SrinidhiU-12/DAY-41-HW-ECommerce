@@ -1,0 +1,64 @@
+
+<article class="product-card">
+
+  <div class="product-image-container">
+    <span class="product-badge">FEATURED</span>
+
+    <img
+      [src]="productImage"
+      [alt]="productName"
+      class="product-image"
+    />
+  </div>
+
+  <div class="product-details">
+
+    <span class="product-category">
+      {{ productCategory }}
+    </span>
+
+    <!-- SLOT 1: Product Label -->
+    <ng-content select="[product-label]"></ng-content>
+
+    <h3 class="product-name">
+      {{ productName }}
+    </h3>
+
+    <p class="product-description">
+      {{ productDescription }}
+    </p>
+
+    <p class="product-date">
+  Added: {{ '2026-12-07' | date:'dd MMM yyyy' }}
+</p>
+
+    <!-- SLOT 2: Extra Product Information -->
+    <ng-content select="[product-extra]"></ng-content>
+
+    <!-- DEFAULT SLOT -->
+    <ng-content></ng-content>
+
+    <div class="product-bottom">
+
+      <div class="price-container">
+        <span class="price-label">PRICE</span>
+
+        <strong class="product-price">
+          <!-- ₹{{ productPrice | number:'1.0-0' }} -->
+           {{ productPrice | currency:'INR':'symbol':'1.0-0' }}
+        </strong>
+      </div>
+
+      <button
+        type="button"
+        class="add-to-cart-button"
+        (click)="onAddToCart()">
+        Add to Cart
+        <span aria-hidden="true">+</span>
+      </button>
+
+    </div>
+
+  </div>
+
+</article>

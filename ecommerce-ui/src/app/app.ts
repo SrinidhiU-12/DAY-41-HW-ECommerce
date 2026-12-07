@@ -1,12 +1,32 @@
-import { Component, signal } from '@angular/core';
+
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { Header } from './components/header/header';
+import { Navbar } from './components/navbar/navbar';
+import { Footer } from './components/footer/footer';
+
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  standalone: true,
+  imports: [
+    RouterOutlet,
+    Header,
+    Navbar,
+    Footer
+  ],
+  template: `
+    <app-header></app-header>
+
+    <app-navbar></app-navbar>
+
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+
+    <app-footer></app-footer>
+  `,
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('ecommerce-ui');
 }

@@ -1,0 +1,280 @@
+
+<section class="home-page">
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+
+      <div class="hero-content">
+        <span class="hero-label">
+          YOUR EVERYDAY SHOPPING DESTINATION
+        </span>
+
+        <h1>
+          Discover More.<br />
+          Shop <span>Smarter.</span>
+        </h1>
+
+        <p class="hero-description">
+          {{ welcomeMessage }}
+          Explore thoughtfully selected products that bring
+          quality, comfort and style into your everyday life.
+        </p>
+
+        <div class="hero-actions">
+          <button
+            class="primary-button"
+            [disabled]="isDisabled"
+            (click)="shopNow()">
+            {{ buttonText }}
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <span class="hero-note">Find something you'll love.</span>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <strong>Quality</strong>
+            <span>Selected products</span>
+          </div>
+
+          <div class="trust-divider"></div>
+
+          <div class="trust-item">
+            <strong>Convenience</strong>
+            <span>Easy shopping</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-backdrop"></div>
+
+        <div class="hero-image-card">
+          <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&fm=jpg&q=85&w=1200"
+            alt="Modern retail shopping store with a variety of products"
+            class="hero-image"
+          />
+        </div>
+
+        <div class="floating-tag">
+          <span class="tag-dot"></span>
+          <span>Featured collection</span>
+        </div>
+
+        <div class="hero-caption">
+          <span>EXPLORE OUR COLLECTION</span>
+          <strong>Everything you love, in one place.</strong>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits-section">
+    <div class="container benefits-grid">
+
+      <div class="benefit-item">
+        <div class="benefit-icon">✦</div>
+        <div>
+          <h3>Quality Products</h3>
+          <p>Carefully selected for you</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">↗</div>
+        <div>
+          <h3>Easy Shopping</h3>
+          <p>A simple shopping experience</p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">♡</div>
+        <div>
+          <h3>Made for You</h3>
+          <p>Products for everyday life</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section" id="featured-products">
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">OUR COLLECTION</span>
+          <h2>Featured Products</h2>
+          <p>Explore our handpicked favourites, selected just for you.</p>
+        </div>
+
+        <span class="collection-count">
+          {{ products.length }} PRODUCTS
+        </span>
+      </div>
+
+      <div class="featured-products">
+        
+<!-- @for (product of products; track product.name) {
+  <app-product-card
+    [productName]="product.name"
+    [productPrice]="product.price"
+    [productCategory]="product.category"
+    [productDescription]="product.description"
+    [productImage]="product.imageUrl"
+    (addToCart)="handleAddToCart($event)">
+
+    @if (product.name === 'Wireless Headphones') {
+      <p class="projected-note">
+        Special offer: Limited-time deal!
+      </p>
+    }
+
+  </app-product-card>
+} -->
+
+
+
+@for (product of products; track product.name) {
+  <app-product-card
+    [productName]="product.name"
+    [productPrice]="product.price"
+    [productCategory]="product.category"
+    [productDescription]="product.description"
+    [productImage]="product.imageUrl"
+    (addToCart)="handleAddToCart($event)">
+
+    <span product-label class="projected-label">
+      {{ product.name === 'Wireless Headphones' ? 'POPULAR PICK' :
+         product.name === 'Smart Watch' ? 'TRENDING' :
+         product.name === 'Running Sneakers' ? 'COMFORT PICK' :
+         'QUALITY PICK' }}
+    </span>
+
+    <p product-extra class="projected-extra">
+      {{ product.name === 'Digital Camera' ? 'Capture every moment' :
+         product.name === 'Premium Coffee Mug' ? 'Perfect for daily use' :
+         product.name === 'Minimalist Desk Lamp' ? 'Designed for your workspace' :
+         'Selected for everyday use' }}
+    </p>
+
+    <span class="projected-note">
+      {{ product.category }}
+    </span>
+
+  </app-product-card>
+}
+
+      </div>
+
+    </div>
+  </section>
+
+<!-- Personalised Welcome -->
+<section class="welcome-section">
+  <div class="container welcome-container">
+
+    <div class="welcome-content">
+      <span class="section-label">A LITTLE PERSONAL TOUCH</span>
+      <h2>Make yourself at home.</h2>
+      <p>
+        Shopping is better when it feels personal.
+        Tell us a little about yourself and make NexaMart your own.
+      </p>
+
+      <div class="welcome-note">
+        <span>✦</span>
+        <span>Your next favourite find is just around the corner.</span>
+      </div>
+    </div>
+
+    <form
+      class="welcome-form"
+      #welcomeForm="ngForm"
+      (ngSubmit)="onWelcomeSubmit(welcomeForm.valid)"
+      novalidate>
+
+      <div class="form-heading">
+        <span class="form-icon">♡</span>
+        <div>
+          <h3>Let's get to know you</h3>
+          <p>Just a couple of details to get started.</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="customerName">Your name</label>
+        <input
+          id="customerName"
+          type="text"
+          name="customerName"
+          placeholder="e.g. Srinidhi"
+          [(ngModel)]="customerName"
+          required
+          minlength="3"
+          #nameInput="ngModel"
+        />
+
+        @if (nameInput.invalid && (nameInput.touched || welcomeForm.submitted)) {
+          <p class="form-error">
+            @if (nameInput.errors?.['required']) {
+              Name is required.
+            } @else if (nameInput.errors?.['minlength']) {
+              Name must contain at least 3 characters.
+            }
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="customerEmail">Your email</label>
+        <input
+          id="customerEmail"
+          type="email"
+          name="customerEmail"
+          placeholder="e.g. you@example.com"
+          [(ngModel)]="customerEmail"
+          required
+          email
+          #emailInput="ngModel"
+        />
+
+        @if (emailInput.invalid && (emailInput.touched || welcomeForm.submitted)) {
+          <p class="form-error">
+            @if (emailInput.errors?.['required']) {
+              Email is required.
+            } @else if (emailInput.errors?.['email']) {
+              Please enter a valid email address.
+            }
+          </p>
+        }
+      </div>
+
+      <button type="submit" class="primary-button">
+        Get My Welcome <span>→</span>
+      </button>
+
+      @if (welcomeSuccess) {
+        <p class="personal-message">
+          {{ welcomeSuccess }}
+        </p>
+      }
+
+      <p class="form-footer">
+        Your details stay within your NexaMart experience.
+      </p>
+
+    </form>
+
+  </div>
+</section>
+
+
+</section>

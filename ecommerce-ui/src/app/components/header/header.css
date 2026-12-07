@@ -1,0 +1,142 @@
+
+.announcement-bar {
+  width: 100%;
+  min-height: 40px;
+  background: var(--primary-dark);
+  color: #FFFFFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 5%;
+}
+
+.announcement-content {
+  width: min(1200px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.announcement-label {
+  color: #FFD2B7;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.announcement-content p {
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.announcement-content a {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announcement-content a:hover {
+  color: #FFD2B7;
+}
+
+.site-header {
+  width: 100%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-container {
+  width: min(1200px, 92%);
+  min-height: 100px;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  color: var(--primary-dark);
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.brand-name > span:first-child {
+  color: var(--primary);
+}
+
+.brand-dot {
+  color: var(--accent);
+}
+
+.brand-tagline {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.header-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.message-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 21px;
+}
+
+.header-message div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.header-message strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.header-message small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .header-container {
+    min-height: 85px;
+  }
+
+  .brand-name {
+    font-size: 29px;
+  }
+
+  .header-message {
+    display: none;
+  }
+
+  .announcement-content {
+    gap: 6px;
+    text-align: center;
+  }
+}

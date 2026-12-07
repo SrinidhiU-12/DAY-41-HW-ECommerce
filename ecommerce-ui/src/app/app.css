@@ -1,0 +1,28 @@
+
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--background);
+}
+
+app-header,
+app-navbar,
+app-home {
+  display: block;
+  width: 100%;
+}
+
+main {
+  display: block;
+  flex: 1;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  :host {
+    min-height: 100dvh;
+  }
+}

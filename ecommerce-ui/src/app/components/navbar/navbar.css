@@ -100,3 +100,14 @@
     bottom: -6px;
   }
 }
+.login-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.user-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}

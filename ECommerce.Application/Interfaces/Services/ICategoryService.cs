@@ -1,10 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using ECommerce.Application.DTOs.Categories;
 
-namespace ECommerce.Application.Interfaces.Services
+namespace ECommerce.Application.Interfaces.Services;
+
+public interface ICategoryService
 {
-    internal class ICategoryService
-    {
-    }
+    Task<List<CategoryDto>> GetAllAsync();
+
+    Task<CategoryDto?> GetByIdAsync(int id);
+
+    Task<CategoryDto> CreateAsync(CreateCategoryDto dto);
+
+    Task<CategoryDto?> UpdateAsync(int id, UpdateCategoryDto dto);
+
+    Task<bool> DeleteAsync(int id);
 }

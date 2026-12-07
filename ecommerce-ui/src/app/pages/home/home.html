@@ -104,6 +104,56 @@
     </div>
   </section>
 
+<!-- Shop by Category -->
+<section class="categories-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-eyebrow">BROWSE BY CATEGORY</span>
+        <h2>Shop by Category</h2>
+        <p>Find the products you are looking for.</p>
+      </div>
+
+      <span class="collection-count">
+        {{ categories.length }} CATEGORIES
+      </span>
+    </div>
+
+    @if (categoryError) {
+      <p class="error-message">{{ categoryError }}</p>
+    } @else if (categories.length === 0) {
+      <p>Loading categories...</p>
+    } @else {
+    <div class="category-list">
+
+  <div
+    class="category-card"
+    [class.active]="selectedCategoryId === null"
+    (click)="selectCategory(null)">
+
+    <h3>All Products</h3>
+    <p>Explore our complete collection</p>
+  </div>
+
+  @for (category of categories; track category.categoryId) {
+    <div
+      class="category-card"
+      [class.active]="selectedCategoryId === category.categoryId"
+      (click)="selectCategory(category.categoryId)">
+
+      <h3>{{ category.categoryName }}</h3>
+      <p>{{ category.description || 'Explore our collection' }}</p>
+    </div>
+  }
+
+</div>
+    }
+
+  </div>
+</section>
+
+
   <!-- Featured Products -->
   <section class="featured-section" id="featured-products">
     <div class="container">
@@ -116,7 +166,7 @@
         </div>
 
         <span class="collection-count">
-          {{ products.length }} PRODUCTS
+{{ filteredProducts.length }} PRODUCTS
         </span>
       </div>
 
@@ -142,35 +192,35 @@
 
 
 
-@for (product of products; track product.name) {
-  <app-product-card
-    [productName]="product.name"
+
+@for (product of filteredProducts; track product.productId) {  <app-product-card
+    [productName]="product.productName"
     [productPrice]="product.price"
-    [productCategory]="product.category"
+    [productCategory]="product.categoryName"
     [productDescription]="product.description"
-    [productImage]="product.imageUrl"
+    [productImage]="getProductImage(product.productName)"
     (addToCart)="handleAddToCart($event)">
 
     <span product-label class="projected-label">
-      {{ product.name === 'Wireless Headphones' ? 'POPULAR PICK' :
-         product.name === 'Smart Watch' ? 'TRENDING' :
-         product.name === 'Running Sneakers' ? 'COMFORT PICK' :
+      {{ product.productName === 'Wireless Headphones' ? 'POPULAR PICK' :
+         product.productName === 'Smart Watch' ? 'TRENDING' :
+         product.productName === 'Running Sneakers' ? 'COMFORT PICK' :
          'QUALITY PICK' }}
     </span>
 
     <p product-extra class="projected-extra">
-      {{ product.name === 'Digital Camera' ? 'Capture every moment' :
-         product.name === 'Premium Coffee Mug' ? 'Perfect for daily use' :
-         product.name === 'Minimalist Desk Lamp' ? 'Designed for your workspace' :
+      {{ product.productName === 'Digital Camera' ? 'Capture every moment' :
+         product.productName === 'Travel Backpack' ? 'Ready for every journey' :
          'Selected for everyday use' }}
     </p>
 
     <span class="projected-note">
-      {{ product.category }}
+      {{ product.categoryName }}
     </span>
 
   </app-product-card>
 }
+
 
       </div>
 

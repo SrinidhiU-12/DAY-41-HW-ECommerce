@@ -1,10 +1,53 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using ECommerce.Application.Interfaces.Repositories;
+using ECommerce.Domain.Entities;
+using ECommerce.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
-namespace ECommerce.Infrastructure.Repositories
+namespace ECommerce.Infrastructure.Repositories;
+
+public class CategoryRepository : ICategoryRepository
 {
-    internal class CategoryRepository
+    private readonly AppDbContext _context;
+
+    public CategoryRepository(AppDbContext context)
     {
+        _context = context;
+    }
+
+    public async Task<List<Category>> GetAllAsync()
+    {
+        return await _context.Categories.ToListAsync();
+    }
+
+    public async Task<Category?> GetByIdAsync(int id)
+    {
+        return await _context.Categories
+            .FirstOrDefaultAsync(c => c.CategoryId == id);
+    }
+
+    public async Task<Category?> GetByNameAsync(string categoryName)
+    {
+        return await _context.Categories
+            .FirstOrDefaultAsync(c => c.CategoryName == categoryName);
+    }
+
+    public async Task AddAsync(Category category)
+    {
+        await _context.Categories.AddAsync(category);
+    }
+
+    public void Update(Category category)
+    {
+        _context.Categories.Update(category);
+    }
+
+    public void Delete(Category category)
+    {
+        _context.Categories.Remove(category);
+    }
+
+    public async Task SaveChangesAsync()
+    {
+        await _context.SaveChangesAsync();
     }
 }

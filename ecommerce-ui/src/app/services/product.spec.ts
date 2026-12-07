@@ -1,12 +1,32 @@
-import { TestBed } from '@angular/core/testing';
-import { Product } from './product';
+// import { TestBed } from '@angular/core/testing';
+// import { Product } from './product';
 
-describe('Product', () => {
-  let service: Product;
+// describe('Product', () => {
+//   let service: Product;
+
+//   beforeEach(() => {
+//     TestBed.configureTestingModule({});
+//     service = TestBed.inject(Product);
+//   });
+
+//   it('should be created', () => {
+//     expect(service).toBeTruthy();
+//   });
+// });
+
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { ProductService } from './product';
+
+describe('ProductService', () => {
+  let service: ProductService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Product);
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient()]
+    });
+
+    service = TestBed.inject(ProductService);
   });
 
   it('should be created', () => {

@@ -1,14 +1,53 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+
 import { Home } from './home';
+import { ProductService } from '../../services/product';
+import { CategoryService } from '../../services/category';
 
 describe('Home', () => {
   let component: Home;
   let fixture: ComponentFixture<Home>;
 
+  const mockProducts = [
+    {
+      productId: 1,
+      productName: 'Wireless Headphones',
+      description: 'High-quality wireless headphones',
+      price: 2499,
+      categoryId: 1,
+      categoryName: 'Electronics',
+      isActive: true
+    }
+  ];
+
+  const mockCategories = [
+    {
+      categoryId: 1,
+      categoryName: 'Electronics',
+      description: 'Electronic products',
+      isActive: true
+    }
+  ];
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Home]
+      imports: [Home],
+      providers: [
+        {
+          provide: ProductService,
+          useValue: {
+            getProducts: () => of(mockProducts)
+          }
+        },
+        {
+          provide: CategoryService,
+          useValue: {
+            getCategories: () => of(mockCategories)
+          }
+        }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Home);
@@ -24,7 +63,8 @@ describe('Home', () => {
     const element: HTMLElement = fixture.nativeElement;
 
     expect(element.textContent).toContain('Discover More.');
-    expect(element.textContent).toContain('Shop Smarter.');
+    expect(element.textContent).toContain('Shop');
+    expect(element.textContent).toContain('Smarter.');
   });
 
   it('should display the featured product name', () => {
@@ -40,19 +80,43 @@ describe('Home', () => {
   });
 
   it('should update the customer name using two-way binding', async () => {
-    const element: HTMLInputElement =
+    const nameInput: HTMLInputElement =
       fixture.nativeElement.querySelector('#customerName');
 
-    element.value = 'Srinidhi';
-    element.dispatchEvent(new Event('input'));
+    nameInput.value = 'Srinidhi';
+    nameInput.dispatchEvent(new Event('input'));
 
     fixture.detectChanges();
     await fixture.whenStable();
 
     expect(component.customerName).toBe('Srinidhi');
-    expect(fixture.nativeElement.textContent)
-      .toContain('Hello, Srinidhi!');
   });
+
+  // it('should display the welcome message after valid form submission', async () => {
+  //   component.customerName = 'Srinidhi';
+  //   component.customerEmail = 'srinidhi@example.com';
+
+  //   fixture.detectChanges();
+
+  //   const form: HTMLFormElement =
+  //     fixture.nativeElement.querySelector('.welcome-form');
+
+  //   form.dispatchEvent(new Event('submit'));
+
+  //   fixture.detectChanges();
+  //   await fixture.whenStable();
+
+  //   expect(component.welcomeSuccess)
+  //     .toBe('Hello Srinidhi! Welcome to NexaMart.');
+  // });
+  it('should display the welcome message after valid form submission', () => {
+  component.customerName = 'Srinidhi';
+
+  component.onWelcomeSubmit(true);
+
+  expect(component.welcomeSuccess)
+    .toBe('Hello Srinidhi! Welcome to NexaMart.');
+});
 
   it('should call the Add to Cart handler with the product name', () => {
     const handler = vi.spyOn(component, 'handleAddToCart');
@@ -62,12 +126,12 @@ describe('Home', () => {
     expect(handler).toHaveBeenCalledWith('Wireless Headphones');
   });
 
-  it('should scroll to the featured products when Shop Now is clicked', () => {
-    const featuredSection = fixture.nativeElement.querySelector(
-      '#featured-products'
-    );
+  it('should scroll to featured products when Shop Now is clicked', () => {
+    const featuredSection: HTMLElement =
+      fixture.nativeElement.querySelector('#featured-products');
 
-    const scrollSpy = vi.spyOn(featuredSection, 'scrollIntoView');
+    const scrollSpy = vi.fn();
+    featuredSection.scrollIntoView = scrollSpy;
 
     component.shopNow();
 

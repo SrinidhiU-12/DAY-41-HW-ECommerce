@@ -1,5 +1,6 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Footer } from './footer';
 
 describe('Footer', () => {
@@ -8,7 +9,8 @@ describe('Footer', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Footer]
+      imports: [Footer],
+      providers: [provideRouter([])]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Footer);
@@ -24,7 +26,9 @@ describe('Footer', () => {
     const element: HTMLElement = fixture.nativeElement;
 
     expect(element.querySelector('.brand-name')?.textContent)
-      .toContain('NexaMart');
+      .toContain('Nexa');
+    expect(element.querySelector('.brand-name')?.textContent)
+      .toContain('Mart');
   });
 
   it('should display the footer navigation sections', () => {

@@ -1,5 +1,6 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Header } from './header';
 
 describe('Header', () => {
@@ -8,7 +9,8 @@ describe('Header', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Header]
+      imports: [Header],
+      providers: [provideRouter([])]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Header);
@@ -21,20 +23,17 @@ describe('Header', () => {
   });
 
   it('should display the NexaMart brand name', () => {
-    const element: HTMLElement = fixture.nativeElement;
-
-    expect(element.textContent).toContain('NexaMart');
+    expect(fixture.nativeElement.textContent).toContain('Nexa');
+    expect(fixture.nativeElement.textContent).toContain('Mart');
   });
 
   it('should display the announcement message', () => {
-    const element: HTMLElement = fixture.nativeElement;
-
-    expect(element.textContent).toContain('Welcome');
+    expect(fixture.nativeElement.textContent)
+      .toContain('Discover something new');
   });
 
   it('should display the brand message', () => {
-    const element: HTMLElement = fixture.nativeElement;
-
-    expect(element.textContent).toContain('shopping');
+    expect(fixture.nativeElement.textContent)
+      .toContain('Shopping made simple');
   });
 });

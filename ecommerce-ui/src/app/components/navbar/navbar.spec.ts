@@ -1,5 +1,6 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Navbar } from './navbar';
 
 describe('Navbar', () => {
@@ -8,7 +9,8 @@ describe('Navbar', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Navbar]
+      imports: [Navbar],
+      providers: [provideRouter([])]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Navbar);
@@ -21,26 +23,22 @@ describe('Navbar', () => {
   });
 
   it('should display the Home navigation link', () => {
-    const element: HTMLElement = fixture.nativeElement;
-
-    expect(element.textContent).toContain('Home');
+    expect(fixture.nativeElement.textContent).toContain('Home');
   });
 
   it('should display the Shop navigation link', () => {
-    const element: HTMLElement = fixture.nativeElement;
-
-    expect(element.textContent).toContain('Shop');
+    expect(fixture.nativeElement.textContent).toContain('Shop');
   });
 
   it('should display the Categories navigation link', () => {
-    const element: HTMLElement = fixture.nativeElement;
-
-    expect(element.textContent).toContain('Categories');
+    expect(fixture.nativeElement.textContent).toContain('Categories');
   });
 
   it('should display the Cart navigation link', () => {
-    const element: HTMLElement = fixture.nativeElement;
+    expect(fixture.nativeElement.textContent).toContain('Cart');
+  });
 
-    expect(element.textContent).toContain('Cart');
+  it('should display the Admin Panel link', () => {
+    expect(fixture.nativeElement.textContent).toContain('Admin Panel');
   });
 });

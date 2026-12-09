@@ -1,9 +1,66 @@
 
+// import { Routes } from '@angular/router';
+
+// import { authGuard } from './guards/auth-guard';
+// import { adminGuard } from './guards/admin-guard';
+
+// import { Home } from './pages/home/home';
+// import { Login } from './pages/login/login';
+// import { Register } from './pages/register/register';
+
+// import { AdminCategories } from './pages/admin-categories/admin-categories';
+// import { AdminProducts } from './pages/admin-products/admin-products';
+// import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
+
+// export const routes: Routes = [
+//   {
+//     path: '',
+//     component: Home,
+//     title: 'NexaMart | Home'
+//   },
+//   {
+//     path: 'login',
+//     component: Login,
+//     title: 'NexaMart | Login'
+//   },
+//   {
+//     path: 'register',
+//     component: Register,
+//     title: 'NexaMart | Register'
+//   },
+//   {
+//     path: 'admin/dashboard',
+//     component: AdminDashboard,
+//     canActivate: [authGuard, adminGuard],
+//     title: 'NexaMart | Admin Dashboard'
+//   },
+//   {
+//     path: 'admin/categories',
+//     component: AdminCategories,
+//     canActivate: [authGuard, adminGuard],
+//     title: 'NexaMart | Category Management'
+//   },
+//   {
+//     path: 'admin/products',
+//     component: AdminProducts,
+//     canActivate: [authGuard, adminGuard],
+//     title: 'NexaMart | Product Management'
+//   },
+//   {
+//     path: '**',
+//     redirectTo: ''
+//   }
+// ];
+
+
 import { Routes } from '@angular/router';
+import { Products } from './pages/products/products';
+import { authGuard } from './guards/auth-guard';
+import { adminGuard } from './guards/admin-guard';
+
 import { Home } from './pages/home/home';
-import { AdminCategories } from './pages/admin-categories/admin-categories';
-import { AdminProducts } from './pages/admin-products/admin-products';
-import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
+import { Login } from './pages/login/login';
+import { Register } from './pages/register/register';
 
 export const routes: Routes = [
   {
@@ -12,22 +69,60 @@ export const routes: Routes = [
     title: 'NexaMart | Home'
   },
   {
-    path: 'admin/dashboard',
-    component: AdminDashboard,
-    title: 'NexaMart | Admin Dashboard'
+  path: 'products',
+  component: Products,
+  title: 'NexaMart | Shop'
+},
+{
+  path: 'wishlist',
+  loadComponent: () =>
+    import('./pages/wishlist/wishlist')
+      .then(m => m.Wishlist),
+  canActivate: [authGuard],
+  title: 'NexaMart | Wishlist'
+},
+  {
+    path: 'login',
+    component: Login,
+    title: 'NexaMart | Login'
   },
   {
-    path: 'admin/categories',
-    component: AdminCategories,
-    title: 'NexaMart | Category Management'
+    path: 'register',
+    component: Register,
+    title: 'NexaMart | Register'
   },
   {
-    path: 'admin/products',
-    component: AdminProducts,
-    title: 'NexaMart | Product Management'
+    path: 'admin',
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./pages/admin-dashboard/admin-dashboard')
+            .then(m => m.AdminDashboard),
+        canActivate: [authGuard, adminGuard],
+        title: 'NexaMart | Admin Dashboard'
+      },
+      {
+        path: 'categories',
+        loadComponent: () =>
+          import('./pages/admin-categories/admin-categories')
+            .then(m => m.AdminCategories),
+        canActivate: [authGuard, adminGuard],
+        title: 'NexaMart | Category Management'
+      },
+      {
+        path: 'products',
+        loadComponent: () =>
+          import('./pages/admin-products/admin-products')
+            .then(m => m.AdminProducts),
+        canActivate: [authGuard, adminGuard],
+        title: 'NexaMart | Product Management'
+      }
+    ]
   },
   {
     path: '**',
     redirectTo: ''
   }
 ];
+

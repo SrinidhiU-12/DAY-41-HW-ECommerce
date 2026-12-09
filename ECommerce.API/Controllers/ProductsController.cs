@@ -106,7 +106,7 @@
 //        }
 //    }
 //}
-
+using Microsoft.AspNetCore.Authorization;
 using ECommerce.Application.DTOs.Products;
 using ECommerce.Application.Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -142,6 +142,7 @@ public class ProductsController : ControllerBase
         return Ok(product);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Create(CreateProductDto dto)
     {
@@ -164,6 +165,7 @@ public class ProductsController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(
         int id,
@@ -188,6 +190,7 @@ public class ProductsController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

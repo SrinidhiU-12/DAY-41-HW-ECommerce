@@ -1,0 +1,76 @@
+
+<section class="wishlist-page">
+
+  <div class="wishlist-header">
+    <h1>My Wishlist</h1>
+    <p>Your favourite products, all in one place.</p>
+  </div>
+
+  <!-- Loading -->
+  @if (isLoading()) {
+    <div class="wishlist-message">
+      <p>Loading your wishlist...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @else if (errorMessage()) {
+    <div class="wishlist-message error-message">
+      <p>{{ errorMessage() }}</p>
+      <button (click)="loadWishlist()">Try Again</button>
+    </div>
+  }
+
+  <!-- Empty Wishlist -->
+  @else if (wishlistItems().length === 0) {
+    <div class="empty-wishlist">
+      <div class="empty-icon">♡</div>
+      <h2>Your wishlist is empty</h2>
+      <p>Save products you love and find them here later.</p>
+<a routerLink="/products" class="shop-button">Explore Products</a>    </div>
+  }
+
+  <!-- Wishlist Products -->
+  @else {
+    <div class="wishlist-summary">
+      <span>{{ wishlistItems().length }} saved product(s)</span>
+    </div>
+
+    <div class="wishlist-grid">
+      @for (item of wishlistItems(); track item.wishlistId) {
+        <article class="wishlist-card">
+
+          <div class="product-image">
+            @if (item.imageUrl) {
+              <img
+                [src]="item.imageUrl"
+                [alt]="item.productName">
+            } @else {
+              <div class="image-placeholder">No Image</div>
+            }
+          </div>
+
+          <div class="product-details">
+            <span class="category">{{ item.categoryName }}</span>
+
+            <h3>{{ item.productName }}</h3>
+
+            <p class="description">{{ item.description }}</p>
+
+            <p class="price">
+              {{ item.price | currency:'INR':'symbol':'1.0-2' }}
+            </p>
+
+            <button
+              class="remove-button"
+              (click)="removeFromWishlist(item.productId)">
+              Remove from Wishlist
+            </button>
+          </div>
+
+        </article>
+      }
+    </div>
+  }
+
+</section>

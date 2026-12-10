@@ -68,6 +68,14 @@ export const routes: Routes = [
     component: Home,
     title: 'NexaMart | Home'
   },
+
+        {
+  path: 'products/:id',
+  loadComponent: () =>
+    import('./pages/product-details/product-details')
+      .then(m => m.ProductDetails),
+  title: 'NexaMart | Product Details'
+},
   {
   path: 'products',
   component: Products,
@@ -80,6 +88,14 @@ export const routes: Routes = [
       .then(m => m.Wishlist),
   canActivate: [authGuard],
   title: 'NexaMart | Wishlist'
+},
+{
+  path: 'cart',
+  loadComponent: () =>
+    import('./pages/cart/cart')
+      .then(m => m.Cart),
+  canActivate: [authGuard],
+  title: 'NexaMart | Shopping Cart'
 },
   {
     path: 'login',
@@ -110,6 +126,7 @@ export const routes: Routes = [
         canActivate: [authGuard, adminGuard],
         title: 'NexaMart | Category Management'
       },
+
       {
         path: 'products',
         loadComponent: () =>

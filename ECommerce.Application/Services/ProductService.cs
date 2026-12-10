@@ -266,6 +266,44 @@ public class ProductService : IProductService
         return true;
     }
 
+    public async Task<ProductCatalogDto> GetCatalogAsync(
+    string? search,
+    int? categoryId,
+    decimal? minPrice,
+    decimal? maxPrice,
+    string? sortBy,
+    int pageNumber,
+    int pageSize)
+    {
+        if (minPrice.HasValue && maxPrice.HasValue &&
+            minPrice.Value > maxPrice.Value)
+        {
+            throw new ArgumentException(
+                "Minimum price cannot be greater than maximum price.");
+        }
+
+        pageNumber = Math.Max(1, pageNumber);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+
+        var (products, totalCount) =
+            await _productRepository.GetFilteredAsync(
+                search,
+                categoryId,
+                minPrice,
+                maxPrice,
+                sortBy,
+                pageNumber,
+                pageSize);
+
+        return new ProductCatalogDto
+        {
+            Items = products.Select(MapToDto).ToList(),
+            PageNumber = pageNumber,
+            PageSize = pageSize,
+            TotalCount = totalCount
+        };
+    }
+
     private static ProductDto MapToDto(Product product)
     {
         return new ProductDto

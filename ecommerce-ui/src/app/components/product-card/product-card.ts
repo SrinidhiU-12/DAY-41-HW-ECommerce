@@ -94,11 +94,13 @@ import {
 
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { WishlistService } from '../../services/wishlist';
+import { RouterLink } from '@angular/router';
+
 
 @Component({
   selector: 'app-product-card',
   standalone: true,
-  imports: [CurrencyPipe, DatePipe],
+  imports: [CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css'
 })
@@ -125,7 +127,7 @@ export class ProductCard implements
   @Input() isWishlisted = false;
 
   // Events
-  @Output() addToCart = new EventEmitter<string>();
+@Output() addToCart = new EventEmitter<number>();
 
   @Output() wishlistChanged = new EventEmitter<{
     productId: number;
@@ -164,9 +166,9 @@ export class ProductCard implements
   }
 
   // Add to Cart
-  onAddToCart(): void {
-    this.addToCart.emit(this.productName);
-  }
+onAddToCart(): void {
+  this.addToCart.emit(this.productId);
+}
 
   // Toggle Wishlist
   toggleWishlist(): void {

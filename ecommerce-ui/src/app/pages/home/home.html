@@ -193,7 +193,9 @@
 
 
 
-@for (product of filteredProducts; track product.productId) {  <app-product-card
+@for (product of filteredProducts; track product.productId) {  
+  <app-product-card
+    [productId]="product.productId"
     [productName]="product.productName"
     [productPrice]="product.price"
     [productCategory]="product.categoryName"

@@ -108,7 +108,30 @@
             <option value="newest">Newest First</option>
 
           </select>
-        </div>
+        </div> 
+
+        <!-- Price Range Filter -->
+<div class="filter-section">
+  <h3>Price Range</h3>
+
+  <input
+    type="number"
+    class="price-input"
+    placeholder="Minimum Price"
+    min="0"
+    [value]="minPrice ?? ''"
+    (change)="onMinPriceChange($event)"
+  />
+
+  <input
+    type="number"
+    class="price-input"
+    placeholder="Maximum Price"
+    min="0"
+    [value]="maxPrice ?? ''"
+    (change)="onMaxPriceChange($event)"
+  />
+</div>
 
       </aside>
 
@@ -125,7 +148,9 @@
           />
 
           <p class="product-count">
-            {{ filteredProducts.length }} products found
+             {{ totalCount }} products found
+
+            <!-- {{ filteredProducts.length }} products found -->
           </p>
         </div>
 
@@ -144,11 +169,11 @@
   [productDescription]="product.description"
   [productImage]="product.imageUrl ?? ''"
   [isWishlisted]="wishlistProductIds.has(product.productId)"
-  (wishlistChanged)="onWishlistChanged($event)">
+  (wishlistChanged)="onWishlistChanged($event)"
+   (addToCart)="addToCart($event)">
+  <!-- (addToCart)="addToCart($event)" -->
 </app-product-card>
-
-
-            }
+}
 
           </div>
 
@@ -161,7 +186,31 @@
               Clear Filters
             </button>
           </div>
+          
+  
+}
+<!-- Pagination -->
+@if (totalPages > 1) {
+  <div class="pagination">
 
+    <button
+      class="pagination-button"
+      [disabled]="currentPage === 1"
+      (click)="goToPage(currentPage - 1)">
+      Previous
+    </button>
+
+    <span class="page-info">
+      Page {{ currentPage }} of {{ totalPages }}
+    </span>
+
+    <button
+      class="pagination-button"
+      [disabled]="currentPage === totalPages"
+      (click)="goToPage(currentPage + 1)">
+      Next
+    </button>
+  </div>
         }
 
       </div>

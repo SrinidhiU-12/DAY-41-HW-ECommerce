@@ -283,4 +283,67 @@ public class ProductServiceTests
 
         Assert.False(result);
     }
+    [Fact]
+    public async Task GetCatalogAsync_ReturnsPaginatedProducts()
+    {
+        var products = new List<Product> { GetProduct() };
+
+        _productRepo.Setup(r => r.GetFilteredAsync(
+            null, null, null, null, null, 1, 10))
+            .ReturnsAsync((products, 35));
+
+        var result = await _service.GetCatalogAsync(
+            null, null, null, null, null, 1, 10);
+
+        Assert.Single(result.Items);
+        Assert.Equal(35, result.TotalCount);
+        Assert.Equal(4, result.TotalPages);
+        Assert.Equal(1, result.PageNumber);
+        Assert.Equal(10, result.PageSize);
+        Assert.Equal("Headphones", result.Items[0].ProductName);
+    }
+
+    [Fact]
+    public async Task GetCatalogAsync_PassesSearchAndFiltersToRepository()
+    {
+        _productRepo.Setup(r => r.GetFilteredAsync(
+            "headphones", 1, 100, 3000,
+            "price-low-to-high", 1, 10))
+            .ReturnsAsync((new List<Product> { GetProduct() }, 1));
+
+        var result = await _service.GetCatalogAsync(
+            "headphones", 1, 100, 3000,
+            "price-low-to-high", 1, 10);
+
+        Assert.Single(result.Items);
+
+        _productRepo.Verify(r => r.GetFilteredAsync(
+            "headphones", 1, 100, 3000,
+            "price-low-to-high", 1, 10), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetCatalogAsync_InvalidPriceRange_ThrowsArgumentException()
+    {
+        await Assert.ThrowsAsync<ArgumentException>(
+            () => _service.GetCatalogAsync(
+                null, null, 5000, 1000, null, 1, 10));
+    }
+
+    [Fact]
+    public async Task GetCatalogAsync_NormalizesPaginationValues()
+    {
+        _productRepo.Setup(r => r.GetFilteredAsync(
+            null, null, null, null, null, 1, 100))
+            .ReturnsAsync((new List<Product>(), 0));
+
+        var result = await _service.GetCatalogAsync(
+            null, null, null, null, null, 0, 150);
+
+        Assert.Equal(1, result.PageNumber);
+        Assert.Equal(100, result.PageSize);
+
+        _productRepo.Verify(r => r.GetFilteredAsync(
+            null, null, null, null, null, 1, 100), Times.Once);
+    }
 }

@@ -256,4 +256,17 @@
   margin-top: 7px;
   color: var(--text-secondary);
   font-size: 10px;
+}  
+
+.product-image-link {
+  display: block;
+}
+
+.product-name-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-name-link:hover {
+  color: var(--primary);
 }

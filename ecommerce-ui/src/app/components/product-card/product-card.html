@@ -18,11 +18,9 @@
 
     </button>
 
-    <img
-      [src]="productImage"
-      [alt]="productName"
-      class="product-image"
-    />
+    <a [routerLink]="['/products', productId]" class="product-image-link">
+  <img [src]="productImage" [alt]="productName" class="product-image" />
+</a>
 
   </div>
 
@@ -34,9 +32,11 @@
 
     <ng-content select="[product-label]"></ng-content>
 
-    <h3 class="product-name">
-      {{ productName }}
-    </h3>
+   <h3 class="product-name">
+  <a [routerLink]="['/products', productId]" class="product-name-link">
+    {{ productName }}
+  </a>
+</h3>
 
     <p class="product-description">
       {{ productDescription }}

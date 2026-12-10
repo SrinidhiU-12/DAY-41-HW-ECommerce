@@ -12,6 +12,8 @@ import { ProductCard } from '../../components/product-card/product-card';
 import { Product } from '../../models/product.model';
 import { CategoryService } from '../../services/category';
 import { Category } from '../../models/category.model';
+import { CartService } from '../../services/cart';
+
 
 @Component({
   selector: 'app-home',
@@ -34,6 +36,7 @@ export class Home implements OnInit {
   private productService = inject(ProductService);
   private categoryService = inject(CategoryService);
   private cdr = inject(ChangeDetectorRef);
+  private cartService = inject(CartService);
 
   products: Product[] = [];
   categories: Category[] = [];
@@ -215,9 +218,24 @@ return images[productName.trim()] ??
     });
   }
 
-  handleAddToCart(productName: string): void {
-    alert(productName + ' added to cart!');
-  }
+handleAddToCart(productId: number): void {
+  this.cartService.addItem(productId, 1).subscribe({
+    next: (cart) => {
+      console.log('PRODUCT ADDED TO CART:', cart);
+      alert('Product added to cart successfully!');
+    },
+    error: (error: unknown) => {
+      console.error('ADD TO CART API ERROR:', error);
+
+      const message = error instanceof Object && 'status' in error
+        && error.status === 401
+        ? 'Please log in to add products to your cart.'
+        : 'Unable to add product to cart. Please try again.';
+
+      alert(message);
+    }
+  });
+}
 
   onWelcomeSubmit(isValid: boolean | null): void {
     if (!isValid) {

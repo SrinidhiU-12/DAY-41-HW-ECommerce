@@ -131,6 +131,36 @@ public class ProductsController : ControllerBase
         return Ok(products);
     }
 
+
+    [HttpGet("catalog")]
+    public async Task<IActionResult> GetCatalog(
+    [FromQuery] string? search,
+    [FromQuery] int? categoryId,
+    [FromQuery] decimal? minPrice,
+    [FromQuery] decimal? maxPrice,
+    [FromQuery] string? sortBy,
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 10)
+    {
+        try
+        {
+            var catalog = await _productService.GetCatalogAsync(
+                search,
+                categoryId,
+                minPrice,
+                maxPrice,
+                sortBy,
+                pageNumber,
+                pageSize);
+
+            return Ok(catalog);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {

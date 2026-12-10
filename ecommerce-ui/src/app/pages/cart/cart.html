@@ -1,0 +1,105 @@
+<p>cart works!</p>
+
+<section class="cart-page">
+  <div class="container">
+
+    <div class="cart-heading">
+      <span class="section-eyebrow">YOUR SHOPPING BAG</span>
+      <h1>Shopping Cart</h1>
+      <p>Review your selected products before checkout.</p>
+    </div>
+
+    @if (isLoading) {
+      <p class="cart-message">Loading your cart...</p>
+    } @else if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+      <button class="primary-button" (click)="loadCart()">
+        Try Again
+      </button>
+    } @else if (!cart || cart.items.length === 0) {
+      <div class="empty-cart">
+        <h2>Your cart is empty</h2>
+        <p>You haven't added any products yet.</p>
+        <a routerLink="/products" class="primary-button">
+          Continue Shopping
+        </a>
+      </div>
+    } @else {
+      <div class="cart-layout">
+
+        <div class="cart-items">
+          @for (item of cart.items; track item.productId) {
+            <article class="cart-item">
+
+              <img
+                [src]="item.imageUrl || 'assets/images/product-placeholder.png'"
+                [alt]="item.productName"
+                class="cart-item-image"
+              />
+
+              <div class="cart-item-details">
+                <h3>{{ item.productName }}</h3>
+                <p>{{ item.description }}</p>
+                <strong>₹{{ item.unitPrice | number:'1.2-2' }}</strong>
+
+                <div class="quantity-controls">
+                  <button
+                    type="button"
+                    [disabled]="item.quantity <= 1"
+                    (click)="updateQuantity(item.productId, item.quantity - 1)">
+                    −
+                  </button>
+
+                  <span>{{ item.quantity }}</span>
+
+                  <button
+                    type="button"
+                    [disabled]="item.quantity >= item.stockQuantity"
+                    (click)="updateQuantity(item.productId, item.quantity + 1)">
+                    +
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  class="remove-button"
+                  (click)="removeItem(item.productId)">
+                  Remove
+                </button>
+              </div>
+
+              <div class="cart-item-subtotal">
+                ₹{{ item.subtotal | number:'1.2-2' }}
+              </div>
+
+            </article>
+          }
+        </div>
+
+        <aside class="cart-summary">
+          <h2>Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Total Items</span>
+            <span>{{ cart.totalItems }}</span>
+          </div>
+
+          <div class="summary-row summary-total">
+            <span>Cart Total</span>
+            <strong>₹{{ cart.cartTotal | number:'1.2-2' }}</strong>
+          </div>
+
+          <button type="button" class="checkout-button" disabled>
+            Checkout (Coming Soon)
+          </button>
+
+          <a routerLink="/products" class="continue-shopping">
+            Continue Shopping
+          </a>
+        </aside>
+
+      </div>
+    }
+
+  </div>
+</section>

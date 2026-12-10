@@ -1,8 +1,9 @@
-
+import { HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import type { Product } from '../models/product.model';
+import type { Product, ProductCatalog } from '../models/product.model';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -16,6 +17,33 @@ export class ProductService {
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(this.apiUrl);
   }
+
+  // GET paginated product catalogue
+getCatalog(
+  search?: string,
+  categoryId?: number,
+  minPrice?: number,
+  maxPrice?: number,
+  sortBy?: string,
+  pageNumber: number = 1,
+  pageSize: number = 10
+): Observable<ProductCatalog> {
+
+  let params = new HttpParams()
+    .set('pageNumber', pageNumber)
+    .set('pageSize', pageSize);
+
+  if (search) params = params.set('search', search);
+  if (categoryId !== undefined) params = params.set('categoryId', categoryId);
+  if (minPrice !== undefined) params = params.set('minPrice', minPrice);
+  if (maxPrice !== undefined) params = params.set('maxPrice', maxPrice);
+  if (sortBy) params = params.set('sortBy', sortBy);
+
+  return this.http.get<ProductCatalog>(
+    `${this.apiUrl}/catalog`,
+    { params }
+  );
+}
 
   // GET product by ID
   getProductById(id: number): Observable<Product> {

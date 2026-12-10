@@ -22,3 +22,11 @@ export interface Product {
   isActive: boolean;
   createdAt: string;
 }
+
+export interface ProductCatalog {
+  items: Product[];
+  pageNumber: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+}

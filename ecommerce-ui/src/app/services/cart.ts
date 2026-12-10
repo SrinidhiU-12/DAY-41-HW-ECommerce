@@ -1,8 +1,15 @@
 
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, switchMap, tap } from 'rxjs';
-
+import {
+  BehaviorSubject,
+  Observable,
+  switchMap,
+  tap,
+  map,
+  filter,
+  combineLatest
+} from 'rxjs';
 import { Cart } from '../models/cart.model';
 
 @Injectable({
@@ -18,6 +25,38 @@ export class CartService {
   private readonly cartSubject = new BehaviorSubject<Cart | null>(null);
 
   readonly cart$ = this.cartSubject.asObservable();
+
+  // Get cart items using map
+readonly cartItems$ = this.cart$.pipe(
+  map(cart => cart?.items ?? [])
+);
+
+// Get cart total using map
+readonly cartTotal$ = this.cart$.pipe(
+  map(cart => cart?.cartTotal ?? 0)
+);
+
+// Get non-empty carts using filter
+readonly nonEmptyCart$ = this.cart$.pipe(
+  filter((cart): cart is Cart =>
+    cart !== null && cart.items.length > 0
+  )
+);
+
+// Combine cart items and cart total
+readonly cartSummary$ = combineLatest([
+  this.cartItems$,
+  this.cartTotal$
+]).pipe(
+  map(([items, total]) => ({
+    items,
+    total,
+    totalItems: items.reduce(
+      (sum, item) => sum + item.quantity,
+      0
+    )
+  }))
+);
 
   // Get current user's cart
   getCart(): Observable<Cart> {

@@ -1,6 +1,7 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProductCard } from './product-card';
+import { provideRouter } from '@angular/router';
 
 describe('ProductCard', () => {
   let component: ProductCard;
@@ -8,7 +9,10 @@ describe('ProductCard', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductCard]
+      imports: [ProductCard],
+      providers: [
+        provideRouter([])
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProductCard);
@@ -47,9 +51,10 @@ describe('ProductCard', () => {
   it('should emit the product name through Output', () => {
     const emitSpy = vi.spyOn(component.addToCart, 'emit');
 
-    component.onAddToCart();
+    component.productId = 1;
+component.onAddToCart();
 
-    expect(emitSpy).toHaveBeenCalledWith('Wireless Headphones');
+expect(emitSpy).toHaveBeenCalledWith(1);
   });
 
   it('should call onAddToCart when the button is clicked', () => {
@@ -58,8 +63,9 @@ describe('ProductCard', () => {
     const button: HTMLButtonElement =
       fixture.nativeElement.querySelector('.add-to-cart-button');
 
-    button.click();
+  component.productId = 1;
+button.click();
 
-    expect(emitSpy).toHaveBeenCalledWith('Wireless Headphones');
+expect(emitSpy).toHaveBeenCalledWith(1);
   });
 });

@@ -1,14 +1,20 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-
+import { provideRouter } from '@angular/router';
 import { Home } from './home';
 import { ProductService } from '../../services/product';
 import { CategoryService } from '../../services/category';
+import { vi } from 'vitest';
+import { CartService } from '../../services/cart';
 
 describe('Home', () => {
   let component: Home;
   let fixture: ComponentFixture<Home>;
+
+  const cartServiceMock = {
+  addItem: vi.fn().mockReturnValue(of({}))
+};
 
   const mockProducts = [
     {
@@ -34,7 +40,13 @@ describe('Home', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Home],
+      
       providers: [
+        provideRouter([]),
+        {
+  provide: CartService,
+  useValue: cartServiceMock
+},
         {
           provide: ProductService,
           useValue: {
@@ -118,13 +130,25 @@ describe('Home', () => {
     .toBe('Hello Srinidhi! Welcome to NexaMart.');
 });
 
-  it('should call the Add to Cart handler with the product name', () => {
-    const handler = vi.spyOn(component, 'handleAddToCart');
+  // it('should call the Add to Cart handler with the product name', () => {
+  //   const handler = vi.spyOn(component, 'handleAddToCart');
 
-    component.handleAddToCart('Wireless Headphones');
+  //   component.handleAddToCart('Wireless Headphones');
 
-    expect(handler).toHaveBeenCalledWith('Wireless Headphones');
-  });
+  //   expect(handler).toHaveBeenCalledWith('Wireless Headphones');
+  // });
+  it('should add a product to the cart using its product ID', () => {
+  const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+
+  component.handleAddToCart(1);
+
+  expect(cartServiceMock.addItem).toHaveBeenCalledWith(1, 1);
+  expect(alertSpy).toHaveBeenCalledWith(
+    'Product added to cart successfully!'
+  );
+
+  alertSpy.mockRestore();
+});
 
   it('should scroll to featured products when Shop Now is clicked', () => {
     const featuredSection: HTMLElement =

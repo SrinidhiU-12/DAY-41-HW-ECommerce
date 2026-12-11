@@ -318,9 +318,12 @@
                 <strong>₹{{ currentCart.cartTotal | number:'1.2-2' }}</strong>
               </div>
 
-              <button type="button" class="checkout-button" disabled>
-                Checkout (Coming Soon)
-              </button>
+          <button
+  type="button"
+  class="checkout-button"
+  routerLink="/checkout">
+  Proceed to Checkout
+</button>
 
               <a routerLink="/products" class="continue-shopping">
                 Continue Shopping

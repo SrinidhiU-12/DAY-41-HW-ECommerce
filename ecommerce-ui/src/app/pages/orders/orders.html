@@ -1,0 +1,92 @@
+
+<section class="orders-page">
+  <div class="orders-container">
+
+    <h1>My Orders</h1>
+    <p class="subtitle">Track and manage your NexaMart purchases.</p>
+
+    @if (isLoading) {
+      <p class="status-message">Loading your orders...</p>
+    }
+    @else if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+      <button type="button" (click)="loadOrders()">Try Again</button>
+    }
+    @else if (orders.length === 0) {
+      <div class="empty-orders">
+        <h2>No orders yet</h2>
+        <p>Your orders will appear here after you make a purchase.</p>
+        <a routerLink="/products">Explore Products</a>
+      </div>
+    }
+    @else {
+      <div class="orders-list">
+
+        @for (order of orders; track order.orderId) {
+          <article class="order-card">
+
+            <div class="order-header">
+              <div>
+                <h2>Order #{{ order.orderId }}</h2>
+                <p>{{ order.orderDate | date:'medium' }}</p>
+              </div>
+
+              <span class="order-status"
+                    [class.cancelled]="order.orderStatus === 'Cancelled'">
+                {{ order.orderStatus }}
+              </span>
+            </div>
+
+            <div class="order-items">
+              @for (item of order.orderItems; track item.orderItemId) {
+                <div class="order-item">
+
+                  @if (item.imageUrl) {
+                    <img
+                      [src]="item.imageUrl"
+                      [alt]="item.productName">
+                  }
+
+                  <div class="item-details">
+                    <h3>{{ item.productName }}</h3>
+                    <p>Quantity: {{ item.quantity }}</p>
+                    <p>Price: {{ item.unitPrice | currency:'INR' }}</p>
+                  </div>
+
+                  <strong>
+                    {{ item.subtotal | currency:'INR' }}
+                  </strong>
+
+                </div>
+              }
+            </div>
+
+            <div class="order-footer">
+              <div class="order-payment">
+                <p>Payment: {{ order.paymentMethod }}</p>
+                <p>Payment Status: {{ order.paymentStatus }}</p>
+              </div>
+
+              <div class="order-total">
+                <span>Total</span>
+                <strong>{{ order.totalAmount | currency:'INR' }}</strong>
+              </div>
+            </div>
+
+            @if (order.orderStatus === 'Pending') {
+              <button
+                type="button"
+                class="cancel-button"
+                (click)="cancelOrder(order.orderId)">
+                Cancel Order
+              </button>
+            }
+
+          </article>
+        }
+
+      </div>
+    }
+
+  </div>
+</section>

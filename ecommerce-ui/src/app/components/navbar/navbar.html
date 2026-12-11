@@ -1,4 +1,4 @@
-<nav class="navbar">
+<!-- <nav class="navbar">
   <div class="navbar-container">
     <div class="nav-links">
       <a
@@ -17,7 +17,8 @@
       @if (isAdmin) {
         <a routerLink="/admin/dashboard" class="admin-link">
           Admin Panel
-        </a>
+        </a> 
+        
       }
 
       @if (!isLoggedIn) {
@@ -46,6 +47,72 @@
         <span>Cart</span>
         <span class="cart-icon">🛒</span>
       </a>
+    </div>
+  </div>
+</nav> --> 
+
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="nav-links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      <a routerLink="/products" routerLinkActive="active">Shop</a>
+      <a routerLink="/categories" routerLinkActive="active">Categories</a>
+      <a routerLink="/about" routerLinkActive="active">About Us</a>
+    </div>
+
+    <div class="nav-actions">
+
+      @if (isAdmin) {
+        <a routerLink="/admin/dashboard" class="admin-link">
+          Admin Panel
+        </a>
+      }
+
+      @if (!isLoggedIn) {
+        <a routerLink="/login" class="login-link">Login</a>
+        <a routerLink="/register" class="register-link">Register</a>
+      }
+
+      @if (isLoggedIn) {
+
+        @if (!isAdmin) {
+          <a
+            routerLink="/orders"
+            routerLinkActive="active"
+            class="orders-link">
+            My Orders
+          </a>
+        }
+
+        <a
+          routerLink="/wishlist"
+          routerLinkActive="active"
+          class="wishlist-link"
+          aria-label="Wishlist">
+          <span aria-hidden="true">♡</span>
+          Wishlist
+        </a>
+
+        <button
+          type="button"
+          class="logout-button"
+          (click)="logout()">
+          Logout
+        </button>
+      }
+
+      <a routerLink="/cart" class="cart-button">
+        <span>Cart</span>
+        <span class="cart-icon">🛒</span>
+      </a>
+
     </div>
   </div>
 </nav>

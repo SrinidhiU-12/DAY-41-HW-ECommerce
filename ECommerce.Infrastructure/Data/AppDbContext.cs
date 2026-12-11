@@ -313,6 +313,12 @@ public class AppDbContext : DbContext
 
     public DbSet<CartItem> CartItems { get; set; }
 
+    public DbSet<Order> Orders { get; set; }
+
+    public DbSet<OrderItem> OrderItems { get; set; }
+
+    public DbSet<Payment> Payments { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -465,6 +471,95 @@ public class AppDbContext : DbContext
             entity.HasOne(ci => ci.Product)
                   .WithMany()
                   .HasForeignKey(ci => ci.ProductId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // Order configuration
+        modelBuilder.Entity<Order>(entity =>
+        {
+            entity.ToTable("Orders");
+
+            entity.HasKey(o => o.OrderId);
+
+            entity.Property(o => o.TotalAmount)
+                  .HasPrecision(18, 2);
+
+            entity.Property(o => o.OrderStatus)
+                  .IsRequired()
+                  .HasMaxLength(30)
+                  .HasDefaultValue("Pending");
+
+            entity.Property(o => o.DeliveryAddress)
+                  .IsRequired()
+                  .HasMaxLength(500);
+
+            entity.HasIndex(o => o.UserId);
+
+            // One User -> Many Orders
+            entity.HasOne(o => o.User)
+                  .WithMany()
+                  .HasForeignKey(o => o.UserId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // OrderItem configuration
+        modelBuilder.Entity<OrderItem>(entity =>
+        {
+            entity.ToTable("OrderItems");
+
+            entity.HasKey(oi => oi.OrderItemId);
+
+            entity.Property(oi => oi.UnitPrice)
+                  .HasPrecision(18, 2);
+
+            entity.ToTable("OrderItems", table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_OrderItems_Quantity",
+                    "[Quantity] > 0");
+            });
+
+            entity.HasIndex(oi => oi.ProductId);
+
+            // One Order -> Many OrderItems
+            entity.HasOne(oi => oi.Order)
+                  .WithMany(o => o.OrderItems)
+                  .HasForeignKey(oi => oi.OrderId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+            // One Product -> Many OrderItems
+            entity.HasOne(oi => oi.Product)
+                  .WithMany()
+                  .HasForeignKey(oi => oi.ProductId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // Payment configuration
+        modelBuilder.Entity<Payment>(entity =>
+        {
+            entity.ToTable("Payments");
+
+            entity.HasKey(p => p.PaymentId);
+
+            entity.Property(p => p.Amount)
+                  .HasPrecision(18, 2);
+
+            entity.Property(p => p.PaymentMethod)
+                  .IsRequired()
+                  .HasMaxLength(50);
+
+            entity.Property(p => p.PaymentStatus)
+                  .IsRequired()
+                  .HasMaxLength(30)
+                  .HasDefaultValue("Pending");
+
+            // One Order -> One Payment
+            entity.HasIndex(p => p.OrderId)
+                  .IsUnique();
+
+            entity.HasOne(p => p.Order)
+                  .WithOne(o => o.Payment)
+                  .HasForeignKey<Payment>(p => p.OrderId)
                   .OnDelete(DeleteBehavior.Restrict);
         });
     }

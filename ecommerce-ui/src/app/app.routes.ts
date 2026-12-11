@@ -96,7 +96,27 @@ export const routes: Routes = [
       .then(m => m.Cart),
   canActivate: [authGuard],
   title: 'NexaMart | Shopping Cart'
+}, 
+
+{
+  path: 'checkout',
+  loadComponent: () =>
+    import('./pages/checkout/checkout')
+      .then(m => m.Checkout),
+  canActivate: [authGuard],
+  title: 'NexaMart | Checkout'
+}, 
+
+{
+  path: 'orders',
+  loadComponent: () =>
+    import('./pages/orders/orders')
+      .then(m => m.Orders),
+  canActivate: [authGuard],
+  title: 'NexaMart | My Orders'
 },
+
+
   {
     path: 'login',
     component: Login,

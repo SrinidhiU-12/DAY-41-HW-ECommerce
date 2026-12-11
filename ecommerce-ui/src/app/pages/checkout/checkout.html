@@ -1,0 +1,105 @@
+
+<section class="checkout-page">
+  <div class="checkout-container">
+
+    <h1>Checkout</h1>
+    <p class="subtitle">Complete your order at NexaMart</p>
+
+    @if (isLoading) {
+      <p class="status-message">Loading your cart...</p>
+    } @else if (createdOrder) {
+
+      <div class="success-message">
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order has been confirmed.</p>
+        <p>Order ID: #{{ createdOrder.orderId }}</p>
+        <p>Total: {{ createdOrder.totalAmount | currency:'INR' }}</p>
+        <p>Payment: {{ createdOrder.paymentMethod }}</p>
+        <p>Status: {{ createdOrder.orderStatus }}</p>
+      </div>
+
+    } @else if (!cart || cart.items.length === 0) {
+
+      <div class="empty-cart">
+        <h2>Your cart is empty</h2>
+        <p>Add products to your cart before checkout.</p>
+        <a routerLink="/products">Continue Shopping</a>
+      </div>
+
+    } @else {
+
+      <div class="checkout-layout">
+
+        <div class="checkout-form-section">
+          <h2>Delivery Details</h2>
+
+          <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+
+            <label for="deliveryAddress">Delivery Address</label>
+
+            <textarea
+              id="deliveryAddress"
+              formControlName="deliveryAddress"
+              placeholder="Enter your complete delivery address"
+              rows="4">
+            </textarea>
+
+            @if (
+              checkoutForm.controls.deliveryAddress.touched &&
+              checkoutForm.controls.deliveryAddress.invalid
+            ) {
+              <small class="error-text">
+                Please enter a valid delivery address.
+              </small>
+            }
+
+            <label for="paymentMethod">Payment Method</label>
+
+            <select id="paymentMethod" formControlName="paymentMethod">
+              <option value="Cash">Cash on Delivery</option>
+            </select>
+
+            @if (errorMessage) {
+              <p class="error-message">{{ errorMessage }}</p>
+            }
+
+            <button
+              type="submit"
+              [disabled]="isSubmitting || checkoutForm.invalid">
+
+              {{ isSubmitting ? 'Placing Order...' : 'Place Order' }}
+
+            </button>
+
+          </form>
+        </div>
+
+        <div class="order-summary">
+          <h2>Order Summary</h2>
+
+          @for (item of cart.items; track item.cartItemId) {
+            <div class="summary-item">
+
+              <div>
+                <h3>{{ item.productName }}</h3>
+                <p>Quantity: {{ item.quantity }}</p>
+              </div>
+
+              <span>
+                {{ item.subtotal | currency:'INR' }}
+              </span>
+
+            </div>
+          }
+
+          <div class="summary-total">
+            <strong>Total</strong>
+            <strong>{{ cart.cartTotal | currency:'INR' }}</strong>
+          </div>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</section>

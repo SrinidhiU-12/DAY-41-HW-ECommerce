@@ -131,4 +131,25 @@
 .wishlist-link:hover,
 .wishlist-link.active {
   color: #e63946;
+} 
+
+/* My Orders Navigation Link */
+.orders-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.orders-link:hover,
+.orders-link.active {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--surface);
 }

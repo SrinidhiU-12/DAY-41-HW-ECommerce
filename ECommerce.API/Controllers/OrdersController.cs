@@ -68,6 +68,16 @@ public class OrdersController : ControllerBase
         return Ok(orders);
     }
 
+    // GET: api/orders/all
+    [HttpGet("all")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> GetAllOrders()
+    {
+        var orders = await _orderService.GetAllOrdersAsync();
+
+        return Ok(orders);
+    }
+
     // GET: api/orders/{orderId}
     [HttpGet("{orderId:int}")]
     public async Task<IActionResult> GetOrderById(int orderId)
@@ -109,5 +119,58 @@ public class OrdersController : ControllerBase
             });
 
         return Ok(new { message = "Order cancelled successfully." });
+    }
+
+    // POST: api/orders/{orderId}/payment
+    [HttpPost("{orderId:int}/payment")]
+    public async Task<IActionResult> ProcessPayment(
+        int orderId, [FromBody] ProcessPaymentDto request)
+    {
+        var userId = GetCurrentUserId();
+
+        if (userId == null)
+            return Unauthorized();
+
+        var processed = await _orderService.ProcessPaymentAsync(
+            userId.Value, orderId, request.IsSuccessful);
+
+        if (!processed)
+        {
+            return BadRequest(new
+            {
+                message = "Payment cannot be processed or order was not found."
+            });
+        }
+
+        return Ok(new
+        {
+            message = request.IsSuccessful
+                ? "Payment completed successfully."
+                : "Payment failed.",
+            paymentStatus = request.IsSuccessful ? "Paid" : "Failed"
+        });
+    }
+
+    // PUT: api/orders/{orderId}/status
+    [HttpPut("{orderId:int}/status")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> UpdateOrderStatus(
+        int orderId, [FromBody] UpdateOrderStatusDto request)
+    {
+        var updated = await _orderService.UpdateOrderStatusAsync(
+            orderId, request.OrderStatus);
+
+        if (!updated)
+        {
+            return BadRequest(new
+            {
+                message = "Order not found or invalid status transition."
+            });
+        }
+
+        return Ok(new
+        {
+            message = "Order status updated successfully."
+        });
     }
 }

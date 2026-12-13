@@ -1,4 +1,41 @@
+<!-- 
+<section class="checkout-page">
+  <div class="checkout-container">
 
+    <h1>Checkout</h1>
+    <p class="subtitle">Complete your order at NexaMart</p>
+
+    @if (isLoading) {
+      <p class="status-message">Loading your cart...</p>
+    } @else if (createdOrder) {
+
+      <div class="success-message">
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order has been confirmed.</p>
+        <p>Order ID: #{{ createdOrder.orderId }}</p>
+        <p>Total: {{ createdOrder.totalAmount | currency:'INR' }}</p>
+        <p>Payment: {{ createdOrder.paymentMethod }}</p>
+        <p>Status: {{ createdOrder.orderStatus }}</p>
+      </div>
+
+    } @else if (!cart || cart.items.length === 0) {
+
+      <div class="empty-cart">
+        <h2>Your cart is empty</h2>
+        <p>Add products to your cart before checkout.</p>
+        <a routerLink="/products">Continue Shopping</a>
+      </div>
+
+    } @else {
+
+      <div class="checkout-layout">
+
+        <div class="checkout-form-section">
+          <h2>Delivery Details</h2>
+
+          <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+
+           
 <section class="checkout-page">
   <div class="checkout-container">
 
@@ -103,3 +140,175 @@
 
   </div>
 </section>
+
+
+            <label for="paymentMethod">Payment Method</label>
+
+            <select id="paymentMethod" formControlName="paymentMethod">
+              <option value="Cash">Cash on Delivery</option>
+            </select>
+
+            @if (errorMessage) {
+              <p class="error-message">{{ errorMessage }}</p>
+            }
+
+            <button
+              type="submit"
+              [disabled]="isSubmitting || checkoutForm.invalid">
+
+              {{ isSubmitting ? 'Placing Order...' : 'Place Order' }}
+
+            </button>
+
+          </form>
+        </div>
+
+        <div class="order-summary">
+          <h2>Order Summary</h2>
+
+          @for (item of cart.items; track item.cartItemId) {
+            <div class="summary-item">
+
+              <div>
+                <h3>{{ item.productName }}</h3>
+                <p>Quantity: {{ item.quantity }}</p>
+              </div>
+
+              <span>
+                {{ item.subtotal | currency:'INR' }}
+              </span>
+
+            </div>
+          }
+
+          <div class="summary-total">
+            <strong>Total</strong>
+            <strong>{{ cart.cartTotal | currency:'INR' }}</strong>
+          </div>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</section> -->    
+
+
+
+<section class="checkout-page">
+  <div class="checkout-container">
+
+    <h1>Checkout</h1>
+    <p class="subtitle">Complete your order at NexaMart</p>
+
+    @if (isLoading) {
+      <p class="status-message">Loading your cart...</p>
+    } @else if (createdOrder; as order) {
+
+      <div class="success-message">
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order has been confirmed.</p>
+        <p>Order ID: #{{ order.orderId }}</p>
+        <p>Delivery Address: {{ order.deliveryAddress }}</p>
+        <p>Total: {{ order.totalAmount | currency:'INR' }}</p>
+        <p>Payment: {{ order.paymentMethod }}</p>
+        <p>Status: {{ order.orderStatus }}</p>
+      </div>
+
+    } @else if (!cart || cart.items.length === 0) {
+
+      <div class="empty-cart">
+        <h2>Your cart is empty</h2>
+        <p>Add products to your cart before checkout.</p>
+        <a routerLink="/products">Continue Shopping</a>
+      </div>
+
+    } @else {
+
+      <div class="checkout-layout">
+
+        <div class="checkout-form-section">
+          <h2>Delivery Details</h2>
+
+          <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+
+            <div formArrayName="deliveryAddress">
+
+              @for (addressControl of deliveryAddressLines.controls; track $index; let i = $index) {
+
+                <label [for]="'address-' + i">
+                  {{ i === 0 ? 'Delivery Address' : 'Address Line ' + (i + 1) }}
+                </label>
+
+                <textarea
+                  [id]="'address-' + i"
+                  [formControlName]="i"
+                  [placeholder]="i === 0 ? 'Enter your complete delivery address' : 'Enter additional address details'"
+                  rows="3">
+                </textarea>
+
+                @if (addressControl.touched && addressControl.invalid) {
+                  <small class="error-text">
+                    {{ i === 0 ? 'Please enter a valid delivery address.' : 'Address line must not exceed 500 characters.' }}
+                  </small>
+                }
+
+                @if (i > 1) {
+                  <button type="button" (click)="removeAddressLine(i)">
+                    Remove
+                  </button>
+                }
+
+              }
+
+            </div>
+
+            <button type="button" (click)="addAddressLine()">
+              + Add Address Line
+            </button>
+
+            <label for="paymentMethod">Payment Method</label>
+
+            <select id="paymentMethod" formControlName="paymentMethod">
+              <option value="Cash">Cash on Delivery</option>
+            </select>
+
+            @if (errorMessage) {
+              <p class="error-message">{{ errorMessage }}</p>
+            }
+
+            <button
+              type="submit"
+              [disabled]="isSubmitting || checkoutForm.invalid">
+              {{ isSubmitting ? 'Placing Order...' : 'Place Order' }}
+            </button>
+
+          </form>
+        </div>
+
+        <div class="order-summary">
+          <h2>Order Summary</h2>
+
+          @for (item of cart.items; track item.cartItemId) {
+            <div class="summary-item">
+              <div>
+                <h3>{{ item.productName }}</h3>
+                <p>Quantity: {{ item.quantity }}</p>
+              </div>
+
+              <span>{{ item.subtotal | currency:'INR' }}</span>
+            </div>
+          }
+
+          <div class="summary-total">
+            <strong>Total</strong>
+            <strong>{{ cart.cartTotal | currency:'INR' }}</strong>
+          </div>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</section>
+

@@ -83,8 +83,27 @@ public class OrderRepository : IOrderRepository
                 o.UserId == userId);
     }
 
+    public async Task<Order?> GetByOrderIdAsync(int orderId)
+    {
+        return await _context.Orders
+            .Include(o => o.OrderItems)
+                .ThenInclude(oi => oi.Product)
+            .Include(o => o.Payment)
+            .FirstOrDefaultAsync(o => o.OrderId == orderId);
+    }
+
     public async Task SaveChangesAsync()
     {
         await _context.SaveChangesAsync();
+    }
+    public async Task<List<Order>> GetAllAsync()
+    {
+        return await _context.Orders
+            .AsNoTracking()
+            .Include(o => o.OrderItems)
+                .ThenInclude(oi => oi.Product)
+            .Include(o => o.Payment)
+            .OrderByDescending(o => o.OrderDate)
+            .ToListAsync();
     }
 }

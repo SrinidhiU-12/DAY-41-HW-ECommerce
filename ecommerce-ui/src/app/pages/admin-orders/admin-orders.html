@@ -1,0 +1,105 @@
+
+<div class="admin-orders">
+
+  <div class="page-heading">
+    <h1>Order Management</h1>
+    <p>View customer orders and manage their order status.</p>
+  </div>
+
+  @if (successMessage) {
+    <div class="message success">{{ successMessage }}</div>
+  }
+
+  @if (errorMessage) {
+    <div class="message error">{{ errorMessage }}</div>
+  }
+
+  <section class="order-list-section">
+    <div class="section-heading">
+      <h2>All Orders</h2>
+      <button type="button" class="refresh-btn" (click)="loadOrders()">
+        Refresh
+      </button>
+    </div>
+
+    @if (isLoading) {
+      <p class="loading">Loading orders...</p>
+    } @else if (orders.length === 0) {
+      <p class="empty-message">No orders found.</p>
+    } @else {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Order Date</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (order of orders; track order.orderId) {
+              <tr>
+                <td>#{{ order.orderId }}</td>
+                <td>{{ order.userId }}</td>
+                <td>{{ order.orderDate | date:'dd MMM yyyy' }}</td>
+                <td>
+                  @for (item of order.orderItems; track item.orderItemId) {
+                    <div class="order-item">
+                      {{ item.productName }} × {{ item.quantity }}
+                    </div>
+                  }
+                </td>
+                <td>₹{{ order.totalAmount }}</td>
+                <td>
+                  <strong>{{ order.paymentMethod }}</strong>
+                  <span class="payment-status">
+                    {{ order.paymentStatus }}
+                  </span>
+                </td>
+                <td>
+                  <span class="status"
+                    [class.pending]="order.orderStatus === 'Pending'"
+                    [class.confirmed]="order.orderStatus === 'Confirmed'"
+                    [class.processing]="order.orderStatus === 'Processing'"
+                    [class.shipped]="order.orderStatus === 'Shipped'"
+                    [class.delivered]="order.orderStatus === 'Delivered'"
+                    [class.cancelled]="order.orderStatus === 'Cancelled'">
+                    {{ order.orderStatus }}
+                  </span>
+                </td>
+                <td>
+                  @if (order.orderStatus === 'Pending') {
+                    <button class="status-btn" (click)="updateStatus(order, 'Confirmed')">
+                      Confirm
+                    </button>
+                  } @else if (order.orderStatus === 'Confirmed') {
+                    <button class="status-btn" (click)="updateStatus(order, 'Processing')">
+                      Process
+                    </button>
+                  } @else if (order.orderStatus === 'Processing') {
+                    <button class="status-btn" (click)="updateStatus(order, 'Shipped')">
+                      Ship
+                    </button>
+                  } @else if (order.orderStatus === 'Shipped') {
+                    <button class="status-btn" (click)="updateStatus(order, 'Delivered')">
+                      Deliver
+                    </button>
+                  } @else {
+                    <span class="no-action">No action</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+</div>

@@ -29,13 +29,17 @@
               <div>
                 <h2>Order #{{ order.orderId }}</h2>
                 <p>{{ order.orderDate | date:'medium' }}</p>
-              </div>
+              </div> 
 
               <span class="order-status"
                     [class.cancelled]="order.orderStatus === 'Cancelled'">
                 {{ order.orderStatus }}
               </span>
-            </div>
+            </div> 
+
+            <div class="order-address">
+  <p><strong>Delivery Address:</strong> {{ order.deliveryAddress }}</p>
+</div>
 
             <div class="order-items">
               @for (item of order.orderItems; track item.orderItemId) {

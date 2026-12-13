@@ -284,4 +284,208 @@ public class OrderServiceTests
             r => r.SaveChangesAsync(),
             Times.Never);
     }
+    [Fact]
+    public async Task UpdateOrderStatusAsync_ShouldConfirmPendingOrder()
+    {
+        // Arrange
+        var order = new Order
+        {
+            OrderId = 1,
+            OrderStatus = "Pending"
+        };
+
+        _orderRepositoryMock
+            .Setup(r => r.GetByOrderIdAsync(1))
+            .ReturnsAsync(order);
+
+        // Act
+        var result = await _orderService.UpdateOrderStatusAsync(
+            1, "Confirmed");
+
+        // Assert
+        Assert.True(result);
+        Assert.Equal("Confirmed", order.OrderStatus);
+
+        _orderRepositoryMock.Verify(
+            r => r.SaveChangesAsync(),
+            Times.Once);
+    }
+    [Theory]
+    [InlineData("Confirmed", "Processing")]
+    [InlineData("Processing", "Shipped")]
+    [InlineData("Shipped", "Delivered")]
+    public async Task UpdateOrderStatusAsync_ShouldAllowValidTransitions(
+    string currentStatus, string newStatus)
+    {
+        // Arrange
+        var order = new Order
+        {
+            OrderId = 1,
+            OrderStatus = currentStatus
+        };
+
+        _orderRepositoryMock
+            .Setup(r => r.GetByOrderIdAsync(1))
+            .ReturnsAsync(order);
+
+        // Act
+        var result = await _orderService.UpdateOrderStatusAsync(
+            1, newStatus);
+
+        // Assert
+        Assert.True(result);
+        Assert.Equal(newStatus, order.OrderStatus);
+
+        _orderRepositoryMock.Verify(
+            r => r.SaveChangesAsync(),
+            Times.Once);
+    }
+
+    [Theory]
+    [InlineData("Pending", "Shipped")]
+    [InlineData("Pending", "Delivered")]
+    [InlineData("Confirmed", "Delivered")]
+    [InlineData("Delivered", "Processing")]
+    [InlineData("Cancelled", "Confirmed")]
+    public async Task UpdateOrderStatusAsync_ShouldRejectInvalidTransitions(
+    string currentStatus, string newStatus)
+    {
+        // Arrange
+        var order = new Order
+        {
+            OrderId = 1,
+            OrderStatus = currentStatus
+        };
+
+        _orderRepositoryMock
+            .Setup(r => r.GetByOrderIdAsync(1))
+            .ReturnsAsync(order);
+
+        // Act
+        var result = await _orderService.UpdateOrderStatusAsync(
+            1, newStatus);
+
+        // Assert
+        Assert.False(result);
+        Assert.Equal(currentStatus, order.OrderStatus);
+
+        _orderRepositoryMock.Verify(
+            r => r.SaveChangesAsync(),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateOrderStatusAsync_ShouldReturnFalse_WhenOrderNotFound()
+    {
+        // Arrange
+        _orderRepositoryMock
+            .Setup(r => r.GetByOrderIdAsync(99))
+            .ReturnsAsync((Order?)null);
+
+        // Act
+        var result = await _orderService.UpdateOrderStatusAsync(
+            99, "Confirmed");
+
+        // Assert
+        Assert.False(result);
+
+        _orderRepositoryMock.Verify(
+            r => r.SaveChangesAsync(),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task ProcessPaymentAsync_ShouldMarkPaymentAsPaid_WhenSuccessful()
+    {
+        var order = new Order
+        {
+            OrderId = 1,
+            UserId = 1,
+            OrderStatus = "Pending",
+            Payment = new Payment
+            {
+                PaymentStatus = "Pending"
+            }
+        };
+
+        _orderRepositoryMock
+            .Setup(r => r.GetByIdAsync(1, 1))
+            .ReturnsAsync(order);
+
+        var result = await _orderService.ProcessPaymentAsync(1, 1, true);
+
+        Assert.True(result);
+        Assert.Equal("Paid", order.Payment.PaymentStatus);
+
+        _orderRepositoryMock.Verify(
+            r => r.SaveChangesAsync(), Times.Once);
+    }
+
+    [Fact]
+    public async Task ProcessPaymentAsync_ShouldMarkPaymentAsFailed_WhenUnsuccessful()
+    {
+        var order = new Order
+        {
+            OrderId = 1,
+            UserId = 1,
+            OrderStatus = "Pending",
+            Payment = new Payment
+            {
+                PaymentStatus = "Pending"
+            }
+        };
+
+        _orderRepositoryMock
+            .Setup(r => r.GetByIdAsync(1, 1))
+            .ReturnsAsync(order);
+
+        var result = await _orderService.ProcessPaymentAsync(1, 1, false);
+
+        Assert.True(result);
+        Assert.Equal("Failed", order.Payment.PaymentStatus);
+
+        _orderRepositoryMock.Verify(
+            r => r.SaveChangesAsync(), Times.Once);
+    }
+
+    [Fact]
+    public async Task ProcessPaymentAsync_ShouldReject_WhenOrderDoesNotBelongToUser()
+    {
+        _orderRepositoryMock
+            .Setup(r => r.GetByIdAsync(2, 1))
+            .ReturnsAsync((Order?)null);
+
+        var result = await _orderService.ProcessPaymentAsync(2, 1, true);
+
+        Assert.False(result);
+
+        _orderRepositoryMock.Verify(
+            r => r.SaveChangesAsync(), Times.Never);
+    }
+
+    [Fact]
+    public async Task ProcessPaymentAsync_ShouldReject_WhenPaymentAlreadyProcessed()
+    {
+        var order = new Order
+        {
+            OrderId = 1,
+            UserId = 1,
+            OrderStatus = "Pending",
+            Payment = new Payment
+            {
+                PaymentStatus = "Paid"
+            }
+        };
+
+        _orderRepositoryMock
+            .Setup(r => r.GetByIdAsync(1, 1))
+            .ReturnsAsync(order);
+
+        var result = await _orderService.ProcessPaymentAsync(1, 1, true);
+
+        Assert.False(result);
+
+        _orderRepositoryMock.Verify(
+            r => r.SaveChangesAsync(), Times.Never);
+    }
 }

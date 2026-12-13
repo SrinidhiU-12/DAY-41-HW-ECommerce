@@ -71,6 +71,13 @@ public class OrderService : IOrderService
         return orders.Select(MapToDto).ToList();
     }
 
+    public async Task<List<OrderDto>> GetAllOrdersAsync()
+    {
+        var orders = await _orderRepository.GetAllAsync();
+
+        return orders.Select(MapToDto).ToList();
+    }
+
     public async Task<OrderDto> GetOrderByIdAsync(
         int userId, int orderId)
     {
@@ -95,6 +102,62 @@ public class OrderService : IOrderService
         }
 
         order.OrderStatus = "Cancelled";
+
+        await _orderRepository.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<bool> UpdateOrderStatusAsync(
+    int orderId, string newStatus)
+    {
+        if (string.IsNullOrWhiteSpace(newStatus))
+            return false;
+
+        var order = await _orderRepository.GetByOrderIdAsync(orderId);
+
+        if (order == null)
+            return false;
+
+        var nextStatus = order.OrderStatus switch
+        {
+            "Pending" => "Confirmed",
+            "Confirmed" => "Processing",
+            "Processing" => "Shipped",
+            "Shipped" => "Delivered",
+            _ => null
+        };
+
+        if (nextStatus is null ||
+            !string.Equals(
+                newStatus.Trim(),
+                nextStatus,
+                StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+        order.OrderStatus = nextStatus;
+
+        await _orderRepository.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<bool> ProcessPaymentAsync(
+    int userId, int orderId, bool isSuccessful)
+    {
+        var order = await _orderRepository.GetByIdAsync(userId, orderId);
+
+        if (order == null ||
+            order.OrderStatus != "Pending" ||
+            order.Payment == null ||
+            order.Payment.PaymentStatus != "Pending")
+        {
+            return false;
+        }
+
+        order.Payment.PaymentStatus = isSuccessful ? "Paid" : "Failed";
+        order.Payment.PaymentDate = DateTime.UtcNow;
 
         await _orderRepository.SaveChangesAsync();
 

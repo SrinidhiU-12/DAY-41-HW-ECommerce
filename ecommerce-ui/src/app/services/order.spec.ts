@@ -80,5 +80,52 @@ describe('OrderService', () => {
     expect(req.request.method).toBe('DELETE');
 
     req.flush({ message: 'Order cancelled successfully.' });
+  }); 
+
+
+  it('should get all orders for admin', () => {
+    service.getAllOrders().subscribe();
+
+    const req = httpMock.expectOne(`${apiUrl}/all`);
+
+    expect(req.request.method).toBe('GET');
+
+    req.flush([]);
   });
+
+  it('should update order status for admin', () => {
+    service.updateOrderStatus(1, 'Confirmed').subscribe();
+
+    const req = httpMock.expectOne(`${apiUrl}/1/status`);
+
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual({
+      orderStatus: 'Confirmed'
+    });
+
+    req.flush({ message: 'Order status updated successfully.' });
+  });
+
+  it('should handle HTTP errors when creating an order', () => {
+    let errorStatus = 0;
+
+    service.createOrder({
+      deliveryAddress: 'Dindigul',
+      paymentMethod: 'Cash'
+    }).subscribe({
+      error: (error) => {
+        errorStatus = error.status;
+      }
+    });
+
+    const req = httpMock.expectOne(apiUrl);
+
+    req.flush(
+      { message: 'Insufficient stock.' },
+      { status: 400, statusText: 'Bad Request' }
+    );
+
+    expect(errorStatus).toBe(400);
+  });
+
 });

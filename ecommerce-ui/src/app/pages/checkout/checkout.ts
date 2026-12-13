@@ -1,8 +1,13 @@
 
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { HttpErrorResponse } from '@angular/common/http';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  FormArray,
+  FormControl
+} from '@angular/forms';import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart';
 import { OrderService } from '../../services/order';
@@ -13,7 +18,8 @@ import { Order } from '../../models/order';
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],  templateUrl: './checkout.html',
+  imports: [CommonModule, ReactiveFormsModule, RouterLink], 
+   templateUrl: './checkout.html',
   styleUrl: './checkout.css'
 })
 export class Checkout implements OnInit {
@@ -32,12 +38,44 @@ export class Checkout implements OnInit {
   errorMessage = '';
 
   checkoutForm = this.fb.group({
-    deliveryAddress: ['', [
-      Validators.required,
-      Validators.maxLength(500)
-    ]],
+    deliveryAddress: this.fb.array([
+      new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.maxLength(500),
+          this.noWhitespaceValidator
+        ]
+      }),
+      new FormControl('', {
+        nonNullable: true,
+        validators: [
+          Validators.maxLength(500)
+        ]
+      })
+    ]),
+   
     paymentMethod: ['Cash', Validators.required]
-  });
+  });   
+
+    get deliveryAddressLines(): FormArray<FormControl<string>> {
+    return this.checkoutForm.controls.deliveryAddress;
+  }
+
+  addAddressLine(): void {
+    this.deliveryAddressLines.push(
+      new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.maxLength(500)]
+      })
+    );
+  }
+
+  removeAddressLine(index: number): void {
+    if (index > 1) {
+      this.deliveryAddressLines.removeAt(index);
+    }
+  }
 
   ngOnInit(): void {
     this.loadCart();
@@ -75,7 +113,9 @@ export class Checkout implements OnInit {
     }
   });
 }
-
+private noWhitespaceValidator(control: import('@angular/forms').AbstractControl) {
+  return control.value?.trim() ? null : { whitespace: true };
+}
   placeOrder(): void {
     if (this.checkoutForm.invalid) {
       this.checkoutForm.markAllAsTouched();
@@ -92,12 +132,18 @@ export class Checkout implements OnInit {
 
     // const request = this.checkoutForm.getRawValue();
 const request = {
-  deliveryAddress: this.checkoutForm.value.deliveryAddress!,
+  deliveryAddress: this.deliveryAddressLines.value
+    .map(line => line.trim())
+    .filter(line => line.length > 0)
+    .join(', '),
   paymentMethod: this.checkoutForm.value.paymentMethod!
 };
 
     this.orderService.createOrder(request).subscribe({
-      next: (order) => {
+      next: (order) => { 
+
+         console.log('ORDER RESPONSE:', order);
+  console.log('DELIVERY ADDRESS:', order.deliveryAddress);
   this.createdOrder = order;
   this.isSubmitting = false;
   this.cdr.markForCheck();

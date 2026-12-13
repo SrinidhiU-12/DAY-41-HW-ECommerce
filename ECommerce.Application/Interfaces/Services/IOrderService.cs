@@ -9,7 +9,14 @@ public interface IOrderService
 
     Task<List<OrderDto>> GetMyOrdersAsync(int userId);
 
+    Task<List<OrderDto>> GetAllOrdersAsync();
+
     Task<OrderDto> GetOrderByIdAsync(int userId, int orderId);
 
     Task<bool> CancelOrderAsync(int userId, int orderId);
-}
+
+    Task<bool> UpdateOrderStatusAsync(int orderId, string newStatus);
+
+    Task<bool> ProcessPaymentAsync(
+    int userId, int orderId, bool isSuccessful);
+} 

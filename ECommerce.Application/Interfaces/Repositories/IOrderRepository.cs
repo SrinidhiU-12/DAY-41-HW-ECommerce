@@ -9,7 +9,11 @@ public interface IOrderRepository
 
     Task<List<Order>> GetByUserIdAsync(int userId);
 
+    Task<List<Order>> GetAllAsync();
+
     Task<Order?> GetByIdAsync(int userId, int orderId);
+
+    Task<Order?> GetByOrderIdAsync(int orderId);
 
     Task SaveChangesAsync();
 }

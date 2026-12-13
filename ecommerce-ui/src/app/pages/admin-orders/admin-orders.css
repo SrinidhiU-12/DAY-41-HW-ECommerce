@@ -1,0 +1,177 @@
+
+.admin-orders {
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #25253a;
+}
+
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.page-heading h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.page-heading p {
+  color: #77778a;
+  margin: 0;
+}
+
+.order-list-section {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e8e8f0;
+  margin-bottom: 28px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.refresh-btn {
+  background: #eeeeF5;
+  color: #44445a;
+}
+
+.status-btn {
+  background: #e9e7ff;
+  color: #5144c5;
+  white-space: nowrap;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+}
+
+.success {
+  background: #e8f7ed;
+  color: #217a40;
+}
+
+.error {
+  background: #ffeded;
+  color: #bd3030;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1050px;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eeeeF3;
+}
+
+th {
+  color: #68687c;
+  font-size: 13px;
+  background: #f8f8fc;
+}
+
+td {
+  font-size: 14px;
+}
+
+.order-item {
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+
+.payment-status {
+  display: block;
+  color: #858599;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status.pending {
+  background: #fff3d9;
+  color: #946200;
+}
+
+.status.confirmed,
+.status.processing {
+  background: #e9e7ff;
+  color: #5144c5;
+}
+
+.status.shipped {
+  background: #e4f1ff;
+  color: #2865a0;
+}
+
+.status.delivered {
+  background: #e5f6eb;
+  color: #247a43;
+}
+
+.status.cancelled {
+  background: #ffe8e8;
+  color: #c03939;
+}
+
+.no-action {
+  color: #858599;
+  font-size: 12px;
+}
+
+.loading,
+.empty-message {
+  color: #77778a;
+  padding: 15px 0;
+}
+
+@media (max-width: 700px) {
+  .admin-orders {
+    padding: 18px;
+  }
+
+  .order-list-section {
+    padding: 18px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+}

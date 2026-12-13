@@ -154,9 +154,17 @@ export const routes: Routes = [
             .then(m => m.AdminProducts),
         canActivate: [authGuard, adminGuard],
         title: 'NexaMart | Product Management'
-      }
+      },   {
+  path: 'orders',
+  loadComponent: () =>
+    import('./pages/admin-orders/admin-orders')
+      .then(m => m.AdminOrders),
+  canActivate: [authGuard, adminGuard],
+  title: 'NexaMart | Order Management'
+},
     ]
-  },
+  },  
+ 
   {
     path: '**',
     redirectTo: ''

@@ -69,15 +69,17 @@ public class ProductRepository : IProductRepository
     public async Task<List<Product>> GetAllAsync()
     {
         return await _context.Products
-            .Include(p => p.Category)
-            .ToListAsync();
+    .Include(p => p.Category)
+    .Include(p => p.Inventory)
+    .ToListAsync();
     }
 
     public async Task<Product?> GetByIdAsync(int id)
     {
         return await _context.Products
-            .Include(p => p.Category)
-            .FirstOrDefaultAsync(p => p.ProductId == id);
+        .Include(p => p.Category)
+        .Include(p => p.Inventory)
+        .FirstOrDefaultAsync(p => p.ProductId == id);
     }
 
     public async Task AddAsync(Product product)
@@ -109,10 +111,12 @@ public class ProductRepository : IProductRepository
         int pageNumber,
         int pageSize)
     {
-        var query = _context.Products
-            .AsNoTracking()
-            .Include(p => p.Category)
-            .AsQueryable();
+       
+            var query = _context.Products
+    .AsNoTracking()
+    .Include(p => p.Category)
+    .Include(p => p.Inventory)
+    .AsQueryable();
 
         // Search by product name or description
         if (!string.IsNullOrWhiteSpace(search))

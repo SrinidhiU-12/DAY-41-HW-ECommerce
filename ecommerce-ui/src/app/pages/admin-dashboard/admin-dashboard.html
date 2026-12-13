@@ -1,4 +1,4 @@
-<!-- 
+<!-- <!-- 
 <div class="admin-dashboard">
 
   <div class="dashboard-heading">
@@ -52,10 +52,7 @@
 
   }
 
-</div> -->
-
-
-<div class="admin-dashboard">
+</div> <div class="admin-dashboard">
 
   <div class="dashboard-heading">
     <h1>Admin Dashboard</h1>
@@ -123,6 +120,150 @@
         <h3>Manage Categories</h3>
         <p>Create and organize product categories.</p>
         <span>View Categories →</span>
+      </a>
+    </div>
+  </section>
+
+</div> -->    
+
+
+<div class="admin-dashboard">
+
+  <div class="dashboard-heading">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome to NexaMart administration.</p>
+  </div>
+
+  @if (isLoading()) {
+    <p class="loading">Loading dashboard statistics...</p>
+  } @else {
+
+    @if (errorMessage()) {
+      <div class="error-message">{{ errorMessage() }}</div>
+    }
+
+    @if (dashboard(); as stats) {
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon products-icon">₹</div>
+          <div>
+            <p>Total Sales</p>
+            <h2>₹{{ stats.totalSales | number:'1.2-2' }}</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon categories-icon">O</div>
+          <div>
+            <p>Total Orders</p>
+            <h2>{{ stats.totalOrders }}</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon active-icon">C</div>
+          <div>
+            <p>Total Customers</p>
+            <h2>{{ stats.totalCustomers }}</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon inactive-icon">P</div>
+          <div>
+            <p>Total Products</p>
+            <h2>{{ totalProducts() }}</h2>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="sales-section">
+        <h2>Product-wise Sales</h2>
+
+        @if (stats.productSales.length > 0) {
+          <div class="sales-table-wrapper">
+            <table class="sales-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Quantity Sold</th>
+                  <th>Revenue</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (item of stats.productSales; track item.productId) {
+                  <tr>
+                    <td>{{ item.productName }}</td>
+                    <td>{{ item.totalQuantitySold }}</td>
+                    <td>₹{{ item.totalRevenue | number:'1.2-2' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="empty-sales">No paid product sales available yet.</p>
+        }
+      </section>
+    }
+
+    <section class="additional-stats">
+      <h2>Product Overview</h2>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon categories-icon">C</div>
+          <div>
+            <p>Total Categories</p>
+            <h2>{{ totalCategories() }}</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon active-icon">A</div>
+          <div>
+            <p>Active Products</p>
+            <h2>{{ activeProducts() }}</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon inactive-icon">I</div>
+          <div>
+            <p>Inactive Products</p>
+            <h2>{{ inactiveProducts() }}</h2>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  }
+
+  <section class="quick-actions">
+    <h2>Quick Actions</h2>
+    <p>Manage your NexaMart store.</p>
+
+    <div class="action-grid">
+      <a routerLink="/admin/products" class="action-card">
+        <h3>Manage Products</h3>
+        <p>Add, update and delete products.</p>
+        <span>View Products →</span>
+      </a>
+
+      <a routerLink="/admin/categories" class="action-card">
+        <h3>Manage Categories</h3>
+        <p>Create and organize product categories.</p>
+        <span>View Categories →</span>
+      </a>
+
+      <a routerLink="/admin/inventory" class="action-card">
+        <h3>Manage Inventory</h3>
+        <p>Monitor stock and adjust product quantities.</p>
+        <span>View Inventory →</span>
       </a>
     </div>
   </section>

@@ -154,8 +154,18 @@ export const routes: Routes = [
             .then(m => m.AdminProducts),
         canActivate: [authGuard, adminGuard],
         title: 'NexaMart | Product Management'
-      },   {
-  path: 'orders',
+      }, 
+      
+      {
+  path: 'inventory',
+  loadComponent: () =>
+    import('./pages/admin-inventory/admin-inventory')
+      .then(m => m.AdminInventory),
+  canActivate: [authGuard, adminGuard],
+  title: 'NexaMart | Inventory Management'
+},
+
+        {path: 'orders',
   loadComponent: () =>
     import('./pages/admin-orders/admin-orders')
       .then(m => m.AdminOrders),
@@ -164,6 +174,15 @@ export const routes: Routes = [
 },
     ]
   },  
+
+  {
+  path: 'ngrx-demo',
+  loadComponent: () =>
+    import('./pages/ngrx-demo/ngrx-demo')
+      .then(m => m.NgrxDemo),
+  canActivate: [authGuard, adminGuard],
+  title: 'NexaMart | NgRx Demo'
+},
  
   {
     path: '**',

@@ -1,0 +1,54 @@
+<section class="ngrx-demo">
+  <h1>NgRx Inventory Demo</h1>
+
+  <p>
+    This page demonstrates NgRx Store, Actions, Reducers and Effects
+    using the existing inventory API.
+  </p>
+
+  <button type="button" (click)="reloadInventory()">
+    Reload Inventory
+  </button>
+
+  @if (loading$ | async) {
+    <p>Loading inventory...</p>
+  }
+
+  @if (error$ | async; as error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (inventory$ | async; as inventory) {
+    <h2>Total Products: {{ inventory.length }}</h2>
+
+    @if (inventory.length > 0) {
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Available Stock</th>
+              <th>Reorder Level</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (item of inventory; track item.productId) {
+              <tr>
+                <td>{{ item.productName }}</td>
+                <td>{{ item.categoryName }}</td>
+                <td>{{ item.availableStock }}</td>
+                <td>{{ item.reorderLevel }}</td>
+                <td>{{ item.price | currency:'INR' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!(loading$ | async)) {
+      <p>No inventory records found.</p>
+    }
+  }
+</section>

@@ -58,7 +58,7 @@ public class CartService : ICartService
 
         var newQuantity = (existingItem?.Quantity ?? 0) + quantity;
 
-        if (newQuantity > product.StockQuantity)
+        if (newQuantity > (product.Inventory?.AvailableStock ?? 0))
             throw new InvalidOperationException(
                 "Requested quantity exceeds available stock.");
 
@@ -105,7 +105,7 @@ public class CartService : ICartService
             throw new InvalidOperationException(
                 "Product not found in cart.");
 
-        if (quantity > item.Product.StockQuantity)
+        if (quantity > (item.Product.Inventory?.AvailableStock ?? 0))
             throw new InvalidOperationException(
                 "Requested quantity exceeds available stock.");
 
@@ -151,7 +151,7 @@ public class CartService : ICartService
                 ImageUrl = item.Product.ImageUrl,
                 UnitPrice = item.Product.Price,
                 Quantity = item.Quantity,
-                StockQuantity = item.Product.StockQuantity
+                StockQuantity = item.Product.Inventory?.AvailableStock ?? 0
             }).ToList()
         };
     }

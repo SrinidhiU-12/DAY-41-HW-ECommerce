@@ -1,0 +1,145 @@
+
+<div class="inventory-page">
+
+  <div class="page-heading">
+    <div>
+      <h1>Inventory Management</h1>
+      <p>Monitor product stock and manage inventory levels.</p>
+    </div>
+
+    <button class="refresh-button" (click)="loadInventory()">
+      Refresh Inventory
+    </button>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="message error-message">{{ errorMessage() }}</div>
+  }
+
+  @if (successMessage()) {
+    <div class="message success-message">{{ successMessage() }}</div>
+  }
+
+  <section class="inventory-stats">
+    <div class="stat-card">
+      <p>Total Products</p>
+      <h2>{{ totalProducts() }}</h2>
+    </div>
+
+    <div class="stat-card low-stat">
+      <p>Low Stock</p>
+      <h2>{{ lowStockCount() }}</h2>
+    </div>
+
+    <div class="stat-card out-stat">
+      <p>Out of Stock</p>
+      <h2>{{ outOfStockCount() }}</h2>
+    </div>
+  </section>
+
+  <section class="inventory-section">
+
+    <div class="section-heading">
+      <h2>Product Inventory</h2>
+
+      <div class="filter-buttons">
+        <button
+          [class.active]="filter() === 'all'"
+          (click)="setFilter('all')">
+          All Products
+        </button>
+
+        <button
+          [class.active]="filter() === 'low'"
+          (click)="setFilter('low')">
+          Low Stock
+        </button>
+
+        <button
+          [class.active]="filter() === 'out'"
+          (click)="setFilter('out')">
+          Out of Stock
+        </button>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <p class="loading-message">Loading inventory...</p>
+    } @else if (filteredInventory().length === 0) {
+      <div class="empty-message">
+        No products found in this inventory filter.
+      </div>
+    } @else {
+      <div class="table-wrapper">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Available Stock</th>
+              <th>Reorder Level</th>
+              <th>Status</th>
+              <th>Last Updated</th>
+              <th>Adjust Stock</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (item of filteredInventory(); track item.inventoryId) {
+              <tr>
+                <td class="product-name">{{ item.productName }}</td>
+                <td>{{ item.categoryName }}</td>
+                <td>{{ item.price | currency:'INR':'symbol':'1.2-2' }}</td>
+                <td class="stock-value">{{ item.availableStock }}</td>
+                <td>{{ item.reorderLevel }}</td>
+
+                <td>
+                  @if (item.isOutOfStock) {
+                    <span class="status out">Out of Stock</span>
+                  } @else if (item.isLowStock) {
+                    <span class="status low">Low Stock</span>
+                  } @else {
+                    <span class="status available">Available</span>
+                  }
+                </td>
+
+                <td>{{ item.lastUpdated | date:'mediumDate' }}</td>
+
+                <td>
+                  <div class="adjust-controls">
+                    <input
+                      type="number"
+                      min="1"
+                      [value]="adjustmentQuantities()[item.productId] ?? 1"
+                      (input)="setQuantity(
+                        item.productId,
+                        $any($event.target).value
+                      )"
+                      aria-label="Stock adjustment quantity"
+                    />
+
+                    <button
+                      class="increase-button"
+                      [disabled]="adjustingProductId() === item.productId"
+                      (click)="adjustStock(item.productId, 'Increase')">
+                      +
+                    </button>
+
+                    <button
+                      class="decrease-button"
+                      [disabled]="adjustingProductId() === item.productId"
+                      (click)="adjustStock(item.productId, 'Decrease')">
+                      −
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </section>
+</div>

@@ -205,7 +205,13 @@ public class ProductService : IProductService
             ImageUrl = dto.ImageUrl,
             Price = dto.Price,
             CategoryId = dto.CategoryId,
-            IsActive = true
+            IsActive = true,
+            Inventory = new Inventory
+            {
+                AvailableStock = 0,
+                ReorderLevel = 5,
+                LastUpdated = DateTime.UtcNow
+            }
         };
 
         await _productRepository.AddAsync(product);

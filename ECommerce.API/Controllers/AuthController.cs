@@ -11,9 +11,14 @@ public class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
 
-    public AuthController(IAuthService authService)
+    private readonly ILogger<AuthController> _logger;
+
+    public AuthController(
+        IAuthService authService,
+        ILogger<AuthController> logger)
     {
         _authService = authService;
+        _logger = logger;
     }
 
     [HttpPost("register")]
@@ -24,10 +29,20 @@ public class AuthController : ControllerBase
         {
             var result = await _authService.RegisterAsync(request);
 
+            _logger.LogInformation(
+    "User registration completed for {Email}",
+    request.Email);
+
             return StatusCode(StatusCodes.Status201Created, result);
         }
         catch (InvalidOperationException ex)
         {
+
+            _logger.LogWarning(
+    ex,
+    "User registration failed for {Email}",
+    request.Email);
+
             return Conflict(new { message = ex.Message });
         }
     }
@@ -40,11 +55,19 @@ public class AuthController : ControllerBase
 
         if (result == null)
         {
+            _logger.LogWarning(
+       "Failed login attempt for {Email}",
+       request.Email);
+
             return Unauthorized(new
             {
                 message = "Invalid email or password."
             });
         }
+
+        _logger.LogInformation(
+    "User login successful for {Email}",
+    request.Email);
 
         return Ok(result);
     }

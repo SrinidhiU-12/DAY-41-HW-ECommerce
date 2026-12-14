@@ -13,9 +13,14 @@ public class InventoryController : ControllerBase
 {
     private readonly IInventoryService _inventoryService;
 
-    public InventoryController(IInventoryService inventoryService)
+    private readonly ILogger<InventoryController> _logger;
+
+    public InventoryController(
+      IInventoryService inventoryService,
+      ILogger<InventoryController> logger)
     {
         _inventoryService = inventoryService;
+        _logger = logger;
     }
 
     // GET: api/inventory
@@ -53,10 +58,23 @@ public class InventoryController : ControllerBase
             var inventory = await _inventoryService.AdjustStockAsync(
                 productId, request);
 
+            _logger.LogInformation(
+    "Inventory adjusted for Product {ProductId} by Admin {AdminUserId}",
+    productId,
+    User.FindFirst(
+        System.Security.Claims.ClaimTypes.NameIdentifier)?.Value);
+
             return Ok(inventory);
         }
         catch (InvalidOperationException ex)
         {
+
+            _logger.LogWarning(
+    ex,
+    "Inventory adjustment failed for Product {ProductId}",
+    productId);
+
+
             return BadRequest(new { message = ex.Message });
         }
     }

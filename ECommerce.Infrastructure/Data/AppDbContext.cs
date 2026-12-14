@@ -568,7 +568,18 @@ public class AppDbContext : DbContext
         // Inventory configuration
         modelBuilder.Entity<Inventory>(entity =>
         {
-            entity.ToTable("Inventories");
+            //entity.ToTable("Inventories");
+
+            entity.ToTable("Inventories", table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_Inventories_AvailableStock",
+                    "[AvailableStock] >= 0");
+
+                table.HasCheckConstraint(
+                    "CK_Inventories_ReorderLevel",
+                    "[ReorderLevel] >= 0");
+            });
 
             entity.HasKey(i => i.InventoryId);
 

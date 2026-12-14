@@ -417,6 +417,7 @@ using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
 
 // OpenAPI
 builder.Services.AddOpenApi();
@@ -431,12 +432,11 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.WithOrigins("http://localhost:4200")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
 });
-
 // Repository registrations
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
@@ -494,6 +494,7 @@ builder.Services.AddAuthorization();
 
 // Build application
 var app = builder.Build();
+app.UseExceptionHandler();
 
 // Temporary Admin Account Seeding
 using (var scope = app.Services.CreateScope())
@@ -565,6 +566,8 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+public partial class Program { }
 
 
 

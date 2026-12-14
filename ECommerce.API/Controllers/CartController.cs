@@ -14,9 +14,14 @@ public class CartsController : ControllerBase
 {
     private readonly ICartService _cartService;
 
-    public CartsController(ICartService cartService)
+    private readonly ILogger<CartsController> _logger;
+
+    public CartsController(
+      ICartService cartService,
+      ILogger<CartsController> logger)
     {
         _cartService = cartService;
+        _logger = logger;
     }
 
     private int? GetCurrentUserId()
@@ -38,7 +43,7 @@ public class CartsController : ControllerBase
         if (userId == null)
             return Unauthorized();
 
-        var cart = await _cartService.GetMyCartAsync(userId.Value);
+        var cart = await _cartService.GetMyCartAsync(userId.Value); 
 
         return Ok(cart);
     }
@@ -59,10 +64,23 @@ public class CartsController : ControllerBase
                 request.ProductId,
                 request.Quantity);
 
+            _logger.LogInformation(
+    "Product {ProductId} added to cart for User {UserId}, Quantity {Quantity}",
+    request.ProductId,
+    userId.Value,
+    request.Quantity);
+
             return Ok(cart);
         }
         catch (InvalidOperationException ex)
         {
+
+            _logger.LogWarning(
+    ex,
+    "Failed to add Product {ProductId} to cart for User {UserId}",
+    request.ProductId,
+    userId.Value);
+
             return BadRequest(new { message = ex.Message });
         }
     }
@@ -91,10 +109,24 @@ public class CartsController : ControllerBase
                 productId,
                 request.Quantity);
 
+            _logger.LogInformation(
+    "Cart updated for User {UserId}, Product {ProductId}, Quantity {Quantity}",
+    userId.Value,
+    productId,
+    request.Quantity);
+
+
             return Ok(cart);
         }
         catch (InvalidOperationException ex)
         {
+
+            _logger.LogWarning(
+    ex,
+    "Failed to update Product {ProductId} in cart for User {UserId}",
+    productId,
+    userId.Value);
+
             return BadRequest(new { message = ex.Message });
         }
     }
@@ -117,6 +149,11 @@ public class CartsController : ControllerBase
             {
                 message = "Product not found in your cart."
             });
+
+        _logger.LogInformation(
+    "Product {ProductId} removed from cart for User {UserId}",
+    productId,
+    userId.Value);
 
         return NoContent();
     }

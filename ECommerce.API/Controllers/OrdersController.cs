@@ -14,9 +14,14 @@ public class OrdersController : ControllerBase
 {
     private readonly IOrderService _orderService;
 
-    public OrdersController(IOrderService orderService)
+    private readonly ILogger<OrdersController> _logger;
+
+    public OrdersController(
+      IOrderService orderService,
+      ILogger<OrdersController> logger)
     {
         _orderService = orderService;
+        _logger = logger;
     }
 
     private int? GetCurrentUserId()
@@ -43,6 +48,11 @@ public class OrdersController : ControllerBase
             var order = await _orderService.CreateOrderAsync(
                 userId.Value, request);
 
+            _logger.LogInformation(
+    "Order {OrderId} created successfully for User {UserId}",
+    order.OrderId,
+    userId.Value);
+
             return CreatedAtAction(
                 nameof(GetOrderById),
                 new { orderId = order.OrderId },
@@ -50,6 +60,12 @@ public class OrdersController : ControllerBase
         }
         catch (InvalidOperationException ex)
         {
+
+            _logger.LogWarning(
+    ex,
+    "Order creation failed for User {UserId}",
+    userId.Value);
+
             return BadRequest(new { message = ex.Message });
         }
     }
@@ -118,6 +134,12 @@ public class OrdersController : ControllerBase
                 message = "Order cannot be cancelled or was not found."
             });
 
+        _logger.LogInformation(
+    "Order {OrderId} cancelled successfully by User {UserId}",
+    orderId,
+    userId.Value);
+
+
         return Ok(new { message = "Order cancelled successfully." });
     }
 
@@ -141,6 +163,12 @@ public class OrdersController : ControllerBase
                 message = "Payment cannot be processed or order was not found."
             });
         }
+
+        _logger.LogInformation(
+    "Payment processing result for Order {OrderId}, User {UserId}: {PaymentStatus}",
+    orderId,
+    userId.Value,
+    request.IsSuccessful ? "Paid" : "Failed");
 
         return Ok(new
         {
@@ -167,6 +195,13 @@ public class OrdersController : ControllerBase
                 message = "Order not found or invalid status transition."
             });
         }
+
+        _logger.LogInformation(
+    "Order {OrderId} status updated to {OrderStatus} by Admin {AdminUserId}",
+    orderId,
+    request.OrderStatus,
+    User.FindFirstValue(ClaimTypes.NameIdentifier));
+
 
         return Ok(new
         {

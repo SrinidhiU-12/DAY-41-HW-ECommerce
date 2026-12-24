@@ -98,10 +98,20 @@
         </div>
       }
 
-      @if (isLoading) {
+      <!-- @if (isLoading) {
         <p class="empty-message">Loading categories...</p>
       }
-      @else if (categories.length === 0) {
+      @else if (categories.length === 0) { -->
+      @if (isLoading) {
+  <p class="empty-message">Loading categories...</p>
+}
+@else if (categoryLoadError) {
+  <div class="message error-message">
+    <p>{{ categoryLoadError }}</p>
+    <button type="button" (click)="loadCategories()">Retry</button>
+  </div>
+}
+@else if (categories.length === 0) {
         <p class="empty-message">No categories found.</p>
       }
       @else {

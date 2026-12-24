@@ -110,7 +110,7 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-}  
+}
 
 /* Wishlist Navigation Link */
 .wishlist-link {
@@ -131,7 +131,7 @@
 .wishlist-link:hover,
 .wishlist-link.active {
   color: #e63946;
-} 
+}
 
 /* My Orders Navigation Link */
 .orders-link {
@@ -152,4 +152,31 @@
   color: var(--primary);
   border-color: var(--primary);
   background: var(--surface);
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .navbar-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px 0;
+    gap: 16px;
+  }
+
+  .nav-links,
+  .nav-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 22px;
+  }
+
+  .nav-links a.active::after {
+    bottom: -6px;
+  }
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
 }

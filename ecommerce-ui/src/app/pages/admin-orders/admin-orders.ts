@@ -18,6 +18,7 @@ export class AdminOrders implements OnInit {
   isLoading = true;
   errorMessage = '';
   successMessage = '';
+  orderLoadError = '';
 
   ngOnInit(): void {
     this.loadOrders();
@@ -26,6 +27,7 @@ export class AdminOrders implements OnInit {
   loadOrders(): void {
     this.isLoading = true;
     this.errorMessage = '';
+    this.orderLoadError = '';
 
     this.orderService.getAllOrders().subscribe({
       next: (orders) => {
@@ -54,8 +56,10 @@ export class AdminOrders implements OnInit {
         this.loadOrders();
       },
       error: (error) => {
-        this.errorMessage =
-          error.error?.message || 'Failed to update order status.';
+        // this.errorMessage =
+        //   error.error?.message || 'Failed to update order status.';
+        this.orderLoadError =
+  error.error?.message || 'Failed to load orders.';
         this.cdr.detectChanges();
       }
     });

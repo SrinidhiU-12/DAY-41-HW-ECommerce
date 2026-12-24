@@ -1,6 +1,6 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { provideRouter } from '@angular/router';
 import { Home } from './home';
 import { ProductService } from '../../services/product';
@@ -40,7 +40,7 @@ describe('Home', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Home],
-      
+
       providers: [
         provideRouter([]),
         {
@@ -70,6 +70,26 @@ describe('Home', () => {
   it('should create the home component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should stop loading after products and categories load successfully', () => {
+  expect(component.isLoading).toBe(false);
+  expect(component.categoriesLoading).toBe(false);
+  expect(component.errorMessage).toBe('');
+  expect(component.categoryError).toBe('');
+});
+
+it('should display an error when products fail to load', () => {
+  const productService = TestBed.inject(ProductService);
+
+  vi.spyOn(productService, 'getProducts')
+    .mockReturnValue(throwError(() => new Error('API failed')));
+
+  component.loadProducts();
+
+  expect(component.isLoading).toBe(false);
+  expect(component.errorMessage)
+    .toBe('Unable to load products. Please try again later.');
+});
 
   it('should display the welcome heading', () => {
     const element: HTMLElement = fixture.nativeElement;

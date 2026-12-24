@@ -21,10 +21,18 @@
         Refresh
       </button>
     </div>
-
+<!--
     @if (isLoading) {
       <p class="loading">Loading orders...</p>
-    } @else if (orders.length === 0) {
+    } @else if (orders.length === 0) { -->
+     @if (isLoading) {
+  <p class="loading">Loading orders...</p>
+} @else if (orderLoadError) {
+  <div class="message error">
+    <p>{{ orderLoadError }}</p>
+    <button type="button" (click)="loadOrders()">Retry</button>
+  </div>
+} @else if (orders.length === 0) {
       <p class="empty-message">No orders found.</p>
     } @else {
       <div class="table-wrapper">

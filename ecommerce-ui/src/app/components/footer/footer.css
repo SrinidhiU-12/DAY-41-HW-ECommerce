@@ -176,3 +176,15 @@
   border-color: var(--primary);
   transform: translateY(-3px);
 }
+
+
+@media (max-width: 380px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}

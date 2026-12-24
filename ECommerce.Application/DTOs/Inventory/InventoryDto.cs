@@ -1,4 +1,4 @@
-﻿
+
 namespace ECommerce.Application.DTOs.Inventory;
 
 public class InventoryDto
@@ -18,8 +18,6 @@ public class InventoryDto
     public int ReorderLevel { get; set; }
 
     public DateTime LastUpdated { get; set; }
-
-    public bool IsLowStock => AvailableStock <= ReorderLevel;
-
+    public bool IsLowStock => AvailableStock > 0 && AvailableStock <= ReorderLevel;
     public bool IsOutOfStock => AvailableStock == 0;
 }

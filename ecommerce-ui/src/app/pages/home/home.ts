@@ -44,7 +44,9 @@ export class Home implements OnInit {
   isLoading = true;
   errorMessage = '';
   categoryError = '';
+  categoriesLoading = true;
   selectedCategoryId: number | null = null;
+
 
 get filteredProducts(): Product[] {
   if (this.selectedCategoryId === null) {
@@ -57,6 +59,27 @@ get filteredProducts(): Product[] {
 }
 selectCategory(categoryId: number | null): void {
   this.selectedCategoryId = categoryId;
+}
+
+loadProducts(): void {
+  this.isLoading = true;
+  this.errorMessage = '';
+
+  this.productService.getProducts().subscribe({
+    next: (data) => {
+      this.products = data.filter(product => product.isActive);
+      this.isLoading = false;
+      console.log('Products loaded:', this.products);
+      this.cdr.detectChanges();
+    },
+    error: (error) => {
+      console.error('Error fetching products:', error);
+      this.errorMessage =
+        'Unable to load products. Please try again later.';
+      this.isLoading = false;
+      this.cdr.detectChanges();
+    }
+  });
 }
   ngOnInit(): void {
 
@@ -85,6 +108,7 @@ selectCategory(categoryId: number | null): void {
     this.categoryService.getCategories().subscribe({
       next: (data) => {
         this.categories = data.filter(category => category.isActive);
+        this.categoriesLoading = false;
 
         console.log('Categories loaded:', this.categories);
         console.log('Category count:', this.categories.length);
@@ -95,14 +119,15 @@ selectCategory(categoryId: number | null): void {
         console.error('Error fetching categories:', error);
 
         this.categoryError = 'Unable to load categories.';
+        this.categoriesLoading = false;
         this.cdr.detectChanges();
       }
     });
 
-    
+
   }
 
- 
+
 getProductImage(productName: string): string {
   const images: Record<string, string> = {
     // Electronics
@@ -206,7 +231,7 @@ getProductImage(productName: string): string {
 // Additional Books
 'The C Programming Language':
   'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85'
-      
+
   };
 
 return images[productName.trim()] ??

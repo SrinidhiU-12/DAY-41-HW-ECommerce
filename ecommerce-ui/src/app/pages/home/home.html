@@ -122,7 +122,11 @@
 
     @if (categoryError) {
       <p class="error-message">{{ categoryError }}</p>
-    } @else if (categories.length === 0) {
+    } @else if (categoriesLoading) {
+  <p>Loading categories...</p>
+} @else if (categories.length === 0) {
+  <p class="status-message">No categories available.</p>
+} @else if (categories.length === 0) {
       <p>Loading categories...</p>
     } @else {
     <div class="category-list">
@@ -154,7 +158,7 @@
 </section>
 
 
-  <!-- Featured Products -->
+  <!-- Featured Products
   <section class="featured-section" id="featured-products">
     <div class="container">
 
@@ -163,71 +167,84 @@
           <span class="section-eyebrow">OUR COLLECTION</span>
           <h2>Featured Products</h2>
           <p>Explore our handpicked favourites, selected just for you.</p>
-        </div>
+        </div> -->
 
-        <span class="collection-count">
+        <!-- <span class="collection-count">
 {{ filteredProducts.length }} PRODUCTS
         </span>
+      </div> -->
+
+
+<!-- Featured Products -->
+<section class="featured-section" id="featured-products">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-eyebrow">OUR COLLECTION</span>
+        <h2>Featured Products</h2>
+        <p>Explore our handpicked favourites, selected just for you.</p>
       </div>
 
-      <div class="featured-products">
-        
-<!-- @for (product of products; track product.name) {
-  <app-product-card
-    [productName]="product.name"
-    [productPrice]="product.price"
-    [productCategory]="product.category"
-    [productDescription]="product.description"
-    [productImage]="product.imageUrl"
-    (addToCart)="handleAddToCart($event)">
+      <span class="collection-count">
+        {{ filteredProducts.length }} PRODUCTS
+      </span>
+    </div>
 
-    @if (product.name === 'Wireless Headphones') {
-      <p class="projected-note">
-        Special offer: Limited-time deal!
-      </p>
+    @if (isLoading) {
+      <p class="status-message">Loading featured products...</p>
+    }
+    @else if (errorMessage) {
+      <div class="error-message">
+        <p>{{ errorMessage }}</p>
+        <button type="button" (click)="loadProducts()">
+          Try Again
+        </button>
+      </div>
+    }
+    @else if (filteredProducts.length === 0) {
+      <p class="status-message">No featured products available.</p>
+    }
+    @else {
+      <div class="featured-products">
+
+        @for (product of filteredProducts; track product.productId) {
+          <app-product-card
+            [productId]="product.productId"
+            [productName]="product.productName"
+            [productPrice]="product.price"
+            [productCategory]="product.categoryName"
+            [productDescription]="product.description"
+            [productImage]="getProductImage(product.productName)"
+            (addToCart)="handleAddToCart($event)">
+
+            <span product-label class="projected-label">
+              {{ product.productName === 'Wireless Headphones' ? 'POPULAR PICK' :
+                 product.productName === 'Smart Watch' ? 'TRENDING' :
+                 product.productName === 'Running Sneakers' ? 'COMFORT PICK' :
+                 'QUALITY PICK' }}
+            </span>
+
+            <p product-extra class="projected-extra">
+              {{ product.productName === 'Digital Camera' ? 'Capture every moment' :
+                 product.productName === 'Travel Backpack' ? 'Ready for every journey' :
+                 'Selected for everyday use' }}
+            </p>
+
+            <span class="projected-note">
+              {{ product.categoryName }}
+            </span>
+
+          </app-product-card>
+        }
+
+      </div>
     }
 
-  </app-product-card>
-} -->
+  </div>
+</section>
 
 
-
-
-@for (product of filteredProducts; track product.productId) {  
-  <app-product-card
-    [productId]="product.productId"
-    [productName]="product.productName"
-    [productPrice]="product.price"
-    [productCategory]="product.categoryName"
-    [productDescription]="product.description"
-    [productImage]="getProductImage(product.productName)"
-    (addToCart)="handleAddToCart($event)">
-
-    <span product-label class="projected-label">
-      {{ product.productName === 'Wireless Headphones' ? 'POPULAR PICK' :
-         product.productName === 'Smart Watch' ? 'TRENDING' :
-         product.productName === 'Running Sneakers' ? 'COMFORT PICK' :
-         'QUALITY PICK' }}
-    </span>
-
-    <p product-extra class="projected-extra">
-      {{ product.productName === 'Digital Camera' ? 'Capture every moment' :
-         product.productName === 'Travel Backpack' ? 'Ready for every journey' :
-         'Selected for everyday use' }}
-    </p>
-
-    <span class="projected-note">
-      {{ product.categoryName }}
-    </span>
-
-  </app-product-card>
-}
-
-
-      </div>
-
-    </div>
-  </section>
 
 <!-- Personalised Welcome -->
 <section class="welcome-section">

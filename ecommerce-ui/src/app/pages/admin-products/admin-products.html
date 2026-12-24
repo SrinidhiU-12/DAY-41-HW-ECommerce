@@ -111,9 +111,17 @@
   <section class="product-list-section">
     <h2>All Products</h2>
 
-    @if (isLoading) {
+    <!-- @if (isLoading) {
       <p class="loading">Loading products...</p>
-    } @else if (products.length === 0) {
+    } @else if (products.length === 0) { -->
+     @if (isLoading) {
+  <p class="loading">Loading products...</p>
+} @else if (productLoadError) {
+  <div class="message error">
+    <p>{{ productLoadError }}</p>
+    <button type="button" (click)="loadProducts()">Retry</button>
+  </div>
+} @else if (products.length === 0) {
       <p class="empty-message">No products found.</p>
     } @else {
 

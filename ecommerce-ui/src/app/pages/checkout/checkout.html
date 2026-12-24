@@ -1,4 +1,4 @@
-<!-- 
+<!--
 <section class="checkout-page">
   <div class="checkout-container">
 
@@ -35,7 +35,7 @@
 
           <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
 
-           
+
 <section class="checkout-page">
   <div class="checkout-container">
 
@@ -191,7 +191,7 @@
     }
 
   </div>
-</section> -->    
+</section> -->
 
 
 
@@ -201,9 +201,14 @@
     <h1>Checkout</h1>
     <p class="subtitle">Complete your order at NexaMart</p>
 
-    @if (isLoading) {
-      <p class="status-message">Loading your cart...</p>
-    } @else if (createdOrder; as order) {
+@if (isLoading) {
+  <p class="status-message">Loading your cart...</p>
+} @else if (cartLoadError) {
+  <p class="error-message">{{ cartLoadError }}</p>
+  <button type="button" (click)="loadCart()">
+    Try Again
+  </button>
+} @else if (createdOrder; as order) {
 
       <div class="success-message">
         <h2>Order Placed Successfully!</h2>

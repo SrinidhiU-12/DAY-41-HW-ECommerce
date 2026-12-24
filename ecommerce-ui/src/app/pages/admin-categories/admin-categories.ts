@@ -1,5 +1,5 @@
 
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CategoryService } from '../../services/category';
 import { Category } from '../../models/category.model';
@@ -14,6 +14,7 @@ import { Category } from '../../models/category.model';
 export class AdminCategories implements OnInit {
 
   private categoryService = inject(CategoryService);
+  private cdr = inject(ChangeDetectorRef);
 
   categories: Category[] = [];
 
@@ -25,6 +26,7 @@ export class AdminCategories implements OnInit {
   errorMessage = '';
   successMessage = '';
   isLoading = false;
+  categoryLoadError = '';
 
   ngOnInit(): void {
     this.loadCategories();
@@ -32,15 +34,22 @@ export class AdminCategories implements OnInit {
 
   loadCategories(): void {
     this.isLoading = true;
+      this.categoryLoadError = '';
+
 
     this.categoryService.getCategories().subscribe({
       next: (data) => {
         this.categories = data;
         this.isLoading = false;
+              this.cdr.detectChanges();
+
       },
       error: () => {
+              this.categoryLoadError = 'Unable to load categories.';
+
         this.errorMessage = 'Unable to load categories.';
         this.isLoading = false;
+        this.cdr.detectChanges();
       }
     });
   }

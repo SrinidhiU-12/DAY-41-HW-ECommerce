@@ -29,7 +29,7 @@
       <p class="status-message">No products available.</p>
     }
   }
-</section> --> 
+</section> -->
 
 
 
@@ -43,10 +43,14 @@
   @if (isLoading) {
     <p class="status-message">Loading products...</p>
   }
-
-  @if (errorMessage) {
-    <p class="error-message">{{ errorMessage }}</p>
-  }
+@if (errorMessage) {
+  <div class="error-message">
+    <p>{{ errorMessage }}</p>
+    <button type="button" (click)="loadProducts()">
+      Try Again
+    </button>
+  </div>
+}
 
   @if (!isLoading && !errorMessage) {
 
@@ -61,7 +65,7 @@
 </button>
 
 <!-- Left Sidebar -->
-<aside 
+<aside
   class="shop-sidebar"
   [class.mobile-open]="isMobileFiltersOpen">
 
@@ -108,7 +112,7 @@
             <option value="newest">Newest First</option>
 
           </select>
-        </div> 
+        </div>
 
         <!-- Price Range Filter -->
 <div class="filter-section">
@@ -160,7 +164,7 @@
 
             @for (product of filteredProducts; track product.productId) {
 
-        
+
 <app-product-card
   [productId]="product.productId"
   [productName]="product.productName"
@@ -186,8 +190,8 @@
               Clear Filters
             </button>
           </div>
-          
-  
+
+
 }
 <!-- Pagination -->
 @if (totalPages > 1) {

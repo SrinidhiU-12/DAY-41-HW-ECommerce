@@ -1,4 +1,4 @@
-<!-- <!-- 
+<!-- <!--
 <div class="admin-dashboard">
 
   <div class="dashboard-heading">
@@ -124,7 +124,7 @@
     </div>
   </section>
 
-</div> -->    
+</div> -->
 
 
 <div class="admin-dashboard">
@@ -138,9 +138,18 @@
     <p class="loading">Loading dashboard statistics...</p>
   } @else {
 
-    @if (errorMessage()) {
+    <!-- @if (errorMessage()) {
       <div class="error-message">{{ errorMessage() }}</div>
-    }
+    } -->
+
+    @if (errorMessage()) {
+  <div class="error-message">
+    <p>{{ errorMessage() }}</p>
+    <button type="button" (click)="loadDashboardData()">
+      Retry
+    </button>
+  </div>
+}
 
     @if (dashboard(); as stats) {
       <div class="stats-grid">

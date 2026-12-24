@@ -18,7 +18,7 @@ import { Order } from '../../models/order';
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink], 
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
    templateUrl: './checkout.html',
   styleUrl: './checkout.css'
 })
@@ -36,6 +36,7 @@ export class Checkout implements OnInit {
   isSubmitting = false;
 
   errorMessage = '';
+  cartLoadError = '';
 
   checkoutForm = this.fb.group({
     deliveryAddress: this.fb.array([
@@ -54,9 +55,9 @@ export class Checkout implements OnInit {
         ]
       })
     ]),
-   
+
     paymentMethod: ['Cash', Validators.required]
-  });   
+  });
 
     get deliveryAddressLines(): FormArray<FormControl<string>> {
     return this.checkoutForm.controls.deliveryAddress;
@@ -94,11 +95,12 @@ export class Checkout implements OnInit {
   //       this.isLoading = false;
   //     }
   //   });
-  // } 
+  // }
 
   loadCart(): void {
   this.isLoading = true;
   this.cdr.markForCheck();
+  this.cartLoadError = '';
 
   this.cartService.getCart().subscribe({
     next: (cart) => {
@@ -107,8 +109,8 @@ export class Checkout implements OnInit {
       this.cdr.markForCheck();
     },
     error: () => {
-      this.errorMessage = 'Unable to load your cart.';
-      this.isLoading = false;
+this.cartLoadError = 'Unable to load your cart. Please try again.';
+this.isLoading = false;
       this.cdr.markForCheck();
     }
   });
@@ -140,7 +142,7 @@ const request = {
 };
 
     this.orderService.createOrder(request).subscribe({
-      next: (order) => { 
+      next: (order) => {
 
          console.log('ORDER RESPONSE:', order);
   console.log('DELIVERY ADDRESS:', order.deliveryAddress);

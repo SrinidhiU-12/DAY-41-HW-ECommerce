@@ -1,5 +1,6 @@
 
-import { Component, OnInit, inject } from '@angular/core';
+// import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../services/product';
 import { CategoryService } from '../../services/category';
@@ -17,6 +18,7 @@ export class AdminProducts implements OnInit {
 
   private productService = inject(ProductService);
   private categoryService = inject(CategoryService);
+  private cdr = inject(ChangeDetectorRef);
 
   products: Product[] = [];
   categories: Category[] = [];
@@ -32,6 +34,7 @@ export class AdminProducts implements OnInit {
   errorMessage = '';
   successMessage = '';
   isLoading = false;
+  productLoadError = '';
 
   ngOnInit(): void {
     this.loadProducts();
@@ -40,16 +43,40 @@ export class AdminProducts implements OnInit {
 
   loadProducts(): void {
     this.isLoading = true;
+      this.productLoadError = '';
+
 
     this.productService.getProducts().subscribe({
-      next: (data) => {
-        this.products = data;
-        this.isLoading = false;
-      },
-      error: () => {
-        this.errorMessage = 'Unable to load products.';
-        this.isLoading = false;
-      }
+      // next: (data) => {
+      //   this.products = data;
+      //   this.isLoading = false;
+      // },
+//       next: (data) => {
+//   console.log('Admin Products loaded:', data.length);
+//   this.products = data;
+//   this.isLoading = false;
+// },
+next: (data) => {
+  this.products = data;
+  this.isLoading = false;
+  this.cdr.detectChanges();
+},
+      // error: () => {
+      //   this.errorMessage = 'Unable to load products.';
+      //   this.isLoading = false;
+      // }
+//       error: () => {
+//   this.errorMessage = 'Unable to load products.';
+//   this.isLoading = false;
+//   this.cdr.detectChanges();
+// }
+
+error: () => {
+  this.productLoadError = 'Unable to load products.';
+  this.errorMessage = 'Unable to load products.';
+  this.isLoading = false;
+  this.cdr.detectChanges();
+}
     });
   }
 
@@ -57,9 +84,11 @@ export class AdminProducts implements OnInit {
     this.categoryService.getCategories().subscribe({
       next: (data) => {
         this.categories = data;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.errorMessage = 'Unable to load categories.';
+        this.cdr.detectChanges();
       }
     });
   }
@@ -115,6 +144,7 @@ export class AdminProducts implements OnInit {
       error: (error) => {
         this.errorMessage =
           error.error?.message || 'Unable to save product.';
+        this.cdr.detectChanges();
       }
     });
   }
@@ -129,6 +159,7 @@ export class AdminProducts implements OnInit {
 
     this.errorMessage = '';
     this.successMessage = '';
+    this.cdr.detectChanges();
   }
 
   deleteProduct(id: number): void {

@@ -494,7 +494,9 @@ builder.Services.AddAuthorization();
 
 // Build application
 var app = builder.Build();
-app.UseExceptionHandler();
+app.UseExceptionHandler(); 
+
+var logger = app.Services.GetRequiredService<ILogger<Program>>();
 
 // Temporary Admin Account Seeding
 using (var scope = app.Services.CreateScope())
@@ -535,11 +537,13 @@ using (var scope = app.Services.CreateScope())
 
             await userRepository.CreateAsync(admin);
 
-            Console.WriteLine("Admin account created successfully.");
+            // Console.WriteLine("Admin account created successfully."); 
+            logger.LogInformation("Admin account created successfully.");
         }
         else
         {
-            Console.WriteLine("Admin account already exists.");
+            // Console.WriteLine("Admin account already exists.");
+            logger.LogWarning("Admin account already exists.");
         }
     }
 }

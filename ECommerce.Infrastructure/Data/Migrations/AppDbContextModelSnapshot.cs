@@ -137,7 +137,12 @@ namespace ECommerce.Infrastructure.Migrations
                     b.HasIndex("ProductId")
                         .IsUnique();
 
-                    b.ToTable("Inventories", (string)null);
+                    b.ToTable("Inventories", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Inventories_AvailableStock", "[AvailableStock] >= 0");
+
+                            t.HasCheckConstraint("CK_Inventories_ReorderLevel", "[ReorderLevel] >= 0");
+                        });
                 });
 
             modelBuilder.Entity("ECommerce.Domain.Entities.Order", b =>

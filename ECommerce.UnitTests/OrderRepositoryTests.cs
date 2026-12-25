@@ -537,7 +537,7 @@ public class OrderRepositoryTests
         var repository = new OrderRepository(context);
 
         // Act & Assert
-        await Assert.ThrowsAsync<DbUpdateException>(
+        await Assert.ThrowsAsync<SqliteException>(
             () => repository.CreateOrderAsync(
                 order,
                 cartFromDatabase));

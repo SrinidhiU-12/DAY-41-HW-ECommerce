@@ -41,10 +41,12 @@
   </div>
 
   @if (isLoading) {
-    <p class="status-message">Loading products...</p>
+    <!-- <p class="status-message">Loading products...</p> --> 
+     <p class="status-message" role="status">Loading products...</p>
   }
 @if (errorMessage) {
-  <div class="error-message">
+  <!-- <div class="error-message"> -->
+    <div class="error-message" role="alert">
     <p>{{ errorMessage }}</p>
     <button type="button" (click)="loadProducts()">
       Try Again
@@ -58,14 +60,23 @@
 
       <!-- Left Sidebar -->
       <!-- Mobile Filter Toggle -->
-<button
+<!-- <button
   class="mobile-filter-toggle"
+  (click)="toggleMobileFilters()">
+  {{ isMobileFiltersOpen ? 'Hide Filters' : 'Show Filters' }}
+</button> --> 
+<button
+  type="button"
+  class="mobile-filter-toggle"
+  [attr.aria-expanded]="isMobileFiltersOpen"
+  aria-controls="products-filter-sidebar"
   (click)="toggleMobileFilters()">
   {{ isMobileFiltersOpen ? 'Hide Filters' : 'Show Filters' }}
 </button>
 
 <!-- Left Sidebar -->
 <aside
+  id="products-filter-sidebar"
   class="shop-sidebar"
   [class.mobile-open]="isMobileFiltersOpen">
 
@@ -83,7 +94,8 @@
           <button
             class="category-option"
             [class.active]="selectedCategoryId === null"
-            (click)="selectCategory(null)">
+            (click)="selectCategory(null)"
+            [attr.aria-pressed]="selectedCategoryId === null">
             All Products
           </button>
 
@@ -91,7 +103,8 @@
             <button
               class="category-option"
               [class.active]="selectedCategoryId === category.categoryId"
-              (click)="selectCategory(category.categoryId)">
+              (click)="selectCategory(category.categoryId)" 
+              [attr.aria-pressed]="selectedCategoryId === category.categoryId">
               {{ category.categoryName }}
             </button>
           }
@@ -103,6 +116,7 @@
 
           <select
             class="sort-select"
+              aria-label="Sort products by"
             [value]="sortOption"
             (change)="onSortChange($event)">
 
@@ -120,7 +134,8 @@
 
   <input
     type="number"
-    class="price-input"
+    class="price-input" 
+      aria-label="Minimum price"
     placeholder="Minimum Price"
     min="0"
     [value]="minPrice ?? ''"
@@ -129,7 +144,8 @@
 
   <input
     type="number"
-    class="price-input"
+    class="price-input" 
+     aria-label="Maximum price"
     placeholder="Maximum Price"
     min="0"
     [value]="maxPrice ?? ''"
@@ -146,12 +162,14 @@
           <input
             type="text"
             class="search-input"
+             aria-label="Search products"
             placeholder="Search products..."
             [value]="searchTerm"
             (input)="onSearchChange($event)"
           />
 
-          <p class="product-count">
+          <!-- <p class="product-count"> --> 
+            <p class="product-count" aria-live="polite">
              {{ totalCount }} products found
 
             <!-- {{ filteredProducts.length }} products found -->
